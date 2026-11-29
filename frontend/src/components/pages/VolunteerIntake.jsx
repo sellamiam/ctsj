@@ -167,34 +167,18 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
       bioRawText: bioText,
     };
 
-    // createSubmission(data);
-
     console.log(data);
-    setSubmitted(true);
 
-    // setSubmitError("");
-    // setSubmitting(true);
-    // try {
-    //   const res = await fetch(
-    //     "https://api.civictechsaintjohn.ca/submitVolunteerProfile",
-    //     {
-    //       method: "POST",
-    //       headers: { "Content-Type": "application/json" },
-    //       body: JSON.stringify(data),
-    //     },
-    //   );
-    //   if (!res.ok) {
-    //     const body = await res.json().catch(() => ({}));
-    //     throw new Error(
-    //       body.error || "Unable to save your profile. Please try again.",
-    //     );
-    //   }
-    //   setSubmitted(true);
-    // } catch (err) {
-    //   setSubmitError(err.message || "Something went wrong. Please try again.");
-    // } finally {
-    //   setSubmitting(false);
-    // }
+    setSubmitError("");
+    setSubmitting(true);
+    try {
+      createSubmission(data);
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(err.message || "Something went wrong. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleReset = useCallback(() => {

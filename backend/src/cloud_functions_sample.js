@@ -3,8 +3,8 @@
  * Runtime: Node.js 20 (Google Cloud Functions / Cloud Run)
  */
 
-const { db, app } = require("./config/firebase");
-const { FieldValue } = require("firebase/firestore");
+const { db } = require("./config/firebase");
+const { FieldValue } = require("firebase-admin/firestore");
 
 /**
  * 1. Email Lookup Endpoint (Real-Time Pre-Fill Check)
@@ -12,7 +12,7 @@ const { FieldValue } = require("firebase/firestore");
  */
 exports.checkVolunteerEmail = async (req, res) => {
   // CORS setup
-  res.set("Access-Control-Allow-Origin", "*");
+  res.set("Access-Control-Allow-Origin", process.env.CORS_ORIGIN || "*");
   res.set("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(204).send("");
 
@@ -66,7 +66,7 @@ exports.checkVolunteerEmail = async (req, res) => {
  * The rest (tel, role, city, skills, availability) are optional.
  */
 exports.submitVolunteerProfile = async (req, res) => {
-  res.set("Access-Control-Allow-Origin", "*");
+  res.set("Access-Control-Allow-Origin", process.env.CORS_ORIGIN || "*");
   res.set("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(204).send("");
 

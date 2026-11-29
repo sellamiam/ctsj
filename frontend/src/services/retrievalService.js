@@ -1,28 +1,17 @@
-import { collection, getDocs, query, where } from "firebase/firestore";
-import { db } from "@/lib/firebase";
-
-//all functions can be modified to callthe backend
-
-export async function getAllVolunteers() {
-  try {
-    const querySnapshot = await getDocs(collection(db, "volunteers"));
-    const volunteers = querySnapshot.docs.map((doc) => ({
-      id: doc.id,
-      ...doc.data,
-    }));
-    console.log(volunteers);
-    return volunteers;
-  } catch (error) {
-    console.error("Error getting volunteers:", error);
-  }
-}
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 
 export async function getVolunteersByEmail(email) {
-  const q = query(collection(db, "volunteers"), where("email", "==", email));
+  const response = await fetch(`${API_BASE_URL}/api/check-email`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email }),
+  });
 
-  const snapshot = await getDocs(q);
-  return snapshot.docs.map((doc) => ({
-    id: doc.id,
-    ...doc.data(),
-  }));
+  const body = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(body.error || "Unable to check your profile.");
+  }
+
+  return body.exists && body.profile ? [body.profile] : [];
 }
