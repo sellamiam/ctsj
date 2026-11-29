@@ -6,6 +6,7 @@ import {
 } from "./skills_parser";
 import LOGO from "../Logo";
 import { createSubmission } from "@/services/submissionService";
+import SubmittedPage from "./SubmittedPage";
 
 /**
  * Civic Tech Saint John (CTSJ) - Clean Minimalist Intake Form
@@ -166,7 +167,10 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
       bioRawText: bioText,
     };
 
-    createSubmission(data);
+    // createSubmission(data);
+
+    console.log(data);
+    setSubmitted(true);
 
     // setSubmitError("");
     // setSubmitting(true);
@@ -228,45 +232,19 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-[#F5F5F7] flex items-center justify-center p-6 font-sans antialiased text-[#1D1D1F]">
-        <div className="bg-white max-w-md w-full rounded-3xl p-8 border border-[#E5E5EA] shadow-sm text-center">
-          <div className="w-14 h-14 bg-[#E8F5E9] text-[#2E7D32] rounded-full flex items-center justify-center mx-auto mb-5 text-2xl">
-            ✓
-          </div>
-          <h2 className="text-2xl font-semibold tracking-tight mb-2">
-            {isExistingUser ? "Profile Updated" : "Welcome to Civic Tech"}
-          </h2>
-          <p className="text-[#86868B] text-sm mb-6 leading-relaxed">
-            Thank you, {firstName}. Your profile has been securely saved to our
-            community roster.
-          </p>
-          {kioskMode ? (
-            <div className="space-y-4">
-              <p className="text-xs text-[#86868B]">
-                Screen will clear in{" "}
-                <span className="font-semibold text-[#1D1D1F]">
-                  {kioskCountdown}s
-                </span>{" "}
-                for the next volunteer.
-              </p>
-              <button
-                onClick={handleReset}
-                className="w-full py-3 bg-[#1D1D1F] text-white rounded-xl text-sm font-medium hover:bg-black transition-colors"
-              >
-                Register Next Volunteer
-              </button>
-            </div>
-          ) : (
-            <button
-              onClick={handleReset}
-              className="text-sm font-medium text-[#0071E3] hover:underline"
-            >
-              Submit another response
-            </button>
-          )}
-        </div>
-      </div>
+      <SubmittedPage
+        firstName={firstName}
+        isExistingUser={isExistingUser}
+        kioskMode={kioskMode}
+        kioskCountdown={kioskCountdown}
+        onReset={handleReset}
+      />
     );
+    //     firstName = "",
+    // isExistingUser = false,
+    // kioskMode = false,
+    // kioskCountdown = 10,
+    // onReset = () => {},
   }
 
   return (

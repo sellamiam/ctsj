@@ -72,7 +72,7 @@ export function searchSkills(query) {
   const q = query.toLowerCase().trim();
 
   return Object.entries(SKILL_TAXONOMY)
-    .filter(([key, item]) => {
+    .filter(([, item]) => {
       return (
         item.label.toLowerCase().includes(q) ||
         item.synonyms.some((s) => s.toLowerCase().includes(q))
