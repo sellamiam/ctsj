@@ -40,3 +40,7 @@ app.use((error, req, res, next) => {
 app.listen(PORT, () => {
   console.log(`CTSJ API is running on http://localhost:${PORT}`);
 });
+
+// Export for Firebase Cloud Functions (v2)
+const { onRequest } = require("firebase-functions/v2/https");
+exports.api = onRequest({ cors: true }, app);

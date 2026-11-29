@@ -1,17 +1,38 @@
+import { db } from "@/lib/firebase";
+import { doc, getDoc } from "firebase/firestore";
+
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 
 export async function getVolunteersByEmail(email) {
-  const response = await fetch(`${API_BASE_URL}/api/check-email`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email }),
-  });
+  if (!email) return [];
+  const normalizedEmail = email.toLowerCase().trim();
 
-  const body = await response.json().catch(() => ({}));
-
-  if (!response.ok) {
-    throw new Error(body.error || "Unable to check your profile.");
+  // 1. Try direct Firebase Client SDK (production web.app without backend requirement)
+  try {
+    const docRef = doc(db, "volunteers", normalizedEmail);
+    const docSnap = await getDoc(docRef);
+    if (docSnap.exists()) {
+      return [docSnap.data()];
+    }
+  } catch (err) {
+    console.warn("Direct Firestore retrieval attempt:", err.message);
   }
 
-  return body.exists && body.profile ? [body.profile] : [];
+  // 2. Fallback to API if backend is running (local proxy /api or custom VITE_API_BASE_URL)
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/check-email`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: normalizedEmail }),
+    });
+
+    const body = await response.json().catch(() => ({}));
+    if (response.ok && body.exists && body.profile) {
+      return [body.profile];
+    }
+  } catch (apiErr) {
+    console.warn("API check-email attempt:", apiErr.message);
+  }
+
+  return [];
 }
