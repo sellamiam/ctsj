@@ -6,6 +6,7 @@ import {
 } from "./skills_parser";
 import LOGO from "../Logo";
 import { createSubmission } from "@/services/submissionService";
+import { getVolunteersByEmail } from "@/services/retrievalService";
 import SubmittedPage from "./SubmittedPage";
 
 /**
@@ -74,33 +75,22 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
     if (!email || !email.includes("@")) return;
 
     try {
-      const res = await fetch(
-        "https://api.civictechsaintjohn.ca/checkVolunteerEmail",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: email.toLowerCase().trim() }),
-        },
-      );
-      const data = await res.json();
-
-      if (data.exists && data.profile) {
+      const profiles = await getVolunteersByEmail(email.toLowerCase().trim());
+      if (profiles && profiles.length > 0) {
+        const profile = profiles[0];
         setIsExistingUser(true);
-        if (data.profile.firstName) setFirstName(data.profile.firstName);
-        if (data.profile.lastName) setLastName(data.profile.lastName);
-        if (data.profile.tel) setTel(data.profile.tel);
-        if (data.profile.role) setRole(data.profile.role);
-        if (data.profile.city) setCity(data.profile.city);
-        if (data.profile.skills?.length) setSelectedSkills(data.profile.skills);
-        if (data.profile.availability)
-          setAvailability(data.profile.availability);
-
-        console.log(data);
+        if (profile.firstName) setFirstName(profile.firstName);
+        if (profile.lastName) setLastName(profile.lastName);
+        if (profile.tel) setTel(profile.tel);
+        if (profile.role) setRole(profile.role);
+        if (profile.city) setCity(profile.city);
+        if (profile.skills?.length) setSelectedSkills(profile.skills);
+        if (profile.availability) setAvailability(profile.availability);
       } else {
         setIsExistingUser(false);
       }
     } catch (err) {
-      console.log("Lookup mock bypass", err);
+      console.log("Email check notice:", err);
     }
   };
 
@@ -172,7 +162,7 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
     setSubmitError("");
     setSubmitting(true);
     try {
-      createSubmission(data);
+      await createSubmission(data);
       setSubmitted(true);
     } catch (err) {
       setSubmitError(err.message || "Something went wrong. Please try again.");
