@@ -1,7 +1,22 @@
 import { db } from "@/lib/firebase";
-import { doc, getDoc } from "firebase/firestore";
+import { doc, getDoc, collection, getDocs } from "firebase/firestore";
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+
+export async function getAllVolunteers() {
+  try {
+    const colRef = collection(db, "volunteers");
+    const snapshot = await getDocs(colRef);
+    const volunteers = [];
+    snapshot.forEach((d) => {
+      volunteers.push({ id: d.id, ...d.data() });
+    });
+    return volunteers;
+  } catch (err) {
+    console.warn("Direct Firestore getAllVolunteers attempt:", err.message);
+    return [];
+  }
+}
 
 export async function getVolunteersByEmail(email) {
   if (!email) return [];

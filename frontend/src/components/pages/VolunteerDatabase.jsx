@@ -1,0 +1,270 @@
+import { useState, useEffect, useMemo } from "react";
+import { getAllVolunteers } from "@/services/retrievalService";
+
+export default function VolunteerDatabase({ onSelectSkillForMatching }) {
+  const [volunteers, setVolunteers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCity, setSelectedCity] = useState("All");
+  const [selectedSkillFilter, setSelectedSkillFilter] = useState("All");
+
+  useEffect(() => {
+    async function loadData() {
+      setLoading(true);
+      const data = await getAllVolunteers();
+      setVolunteers(data);
+      setLoading(false);
+    }
+    loadData();
+  }, []);
+
+  // Compute unique cities and skills for filter dropdowns
+  const allCities = useMemo(() => {
+    const set = new Set();
+    volunteers.forEach((v) => {
+      if (v.city) set.add(v.city);
+    });
+    return Array.from(set).sort();
+  }, [volunteers]);
+
+  const allSkills = useMemo(() => {
+    const set = new Set();
+    volunteers.forEach((v) => {
+      (v.skills || []).forEach((s) => set.add(s));
+    });
+    return Array.from(set).sort();
+  }, [volunteers]);
+
+  // Filter volunteers based on search and dropdowns
+  const filteredVolunteers = useMemo(() => {
+    return volunteers.filter((v) => {
+      const q = searchQuery.toLowerCase().trim();
+      const name = `${v.firstName || ""} ${v.lastName || ""}`.toLowerCase();
+      const email = (v.email || "").toLowerCase();
+      const skillsStr = (v.skills || []).join(" ").toLowerCase();
+
+      const matchesSearch =
+        !q || name.includes(q) || email.includes(q) || skillsStr.includes(q);
+
+      const matchesCity = selectedCity === "All" || v.city === selectedCity;
+      const matchesSkill =
+        selectedSkillFilter === "All" ||
+        (v.skills || []).includes(selectedSkillFilter);
+
+      return matchesSearch && matchesCity && matchesSkill;
+    });
+  }, [volunteers, searchQuery, selectedCity, selectedSkillFilter]);
+
+  // CASL CSV Export
+  const exportCASLList = () => {
+    const optInVolunteers = volunteers.filter(
+      (v) => v.consent?.caslEmailOptIn === true || v.caslConsent === true
+    );
+
+    const headers = [
+      "First Name",
+      "Last Name",
+      "Email Address",
+      "Phone",
+      "City",
+      "Role",
+      "Skills",
+      "CASL Consent",
+      "Consent Date",
+    ];
+
+    const rows = (optInVolunteers.length > 0 ? optInVolunteers : volunteers).map(
+      (v) => [
+        `"${v.firstName || ""}"`,
+        `"${v.lastName || ""}"`,
+        `"${v.email || ""}"`,
+        `"${v.tel || ""}"`,
+        `"${v.city || ""}"`,
+        `"${v.role || ""}"`,
+        `"${(v.skills || []).join(", ")}"`,
+        v.consent?.caslEmailOptIn ? '"Express Opt-In"' : '"Implicit / Pending"',
+        `"${v.consent?.consentTimestamp || new Date().toISOString()}"`,
+      ]
+    );
+
+    const csvContent =
+      "data:text/csv;charset=utf-8," +
+      [headers.join(","), ...rows.map((e) => e.join(","))].join("\n");
+
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute(
+      "download",
+      `ctsj_casl_mailing_list_${new Date().toISOString().slice(0, 10)}.csv`
+    );
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
+      {/* Top Header Card */}
+      <div className="bg-white border border-[#E5E5EA] rounded-3xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="text-xl">👥</span>
+            <h1 className="text-xl font-bold text-[#1D1D1F]">
+              CTSJ Volunteer Talent Database
+            </h1>
+          </div>
+          <p className="text-xs text-[#86868B] mt-1">
+            {volunteers.length} Active Community Volunteers &bull; Live Cloud Firestore
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={exportCASLList}
+            className="px-4 py-2 bg-[#0071E3] text-white text-xs font-semibold rounded-xl hover:bg-[#0077ED] active:scale-95 transition shadow-sm flex items-center gap-1.5"
+          >
+            <span>✉️</span> Export CASL Mailing List (.CSV)
+          </button>
+        </div>
+      </div>
+
+      {/* Filter and Search Bar */}
+      <div className="bg-white border border-[#E5E5EA] rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="flex flex-1 min-w-[240px] items-center gap-2 bg-[#FBFBFD] border border-[#E5E5EA] rounded-xl px-3 py-2">
+          <span>🔍</span>
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search by volunteer name, email, or skill..."
+            className="w-full bg-transparent focus:outline-none text-[#1D1D1F] placeholder-[#86868B]"
+          />
+          {searchQuery && (
+            <button
+              onClick={() => setSearchQuery("")}
+              className="text-[#86868B] hover:text-[#1D1D1F]"
+            >
+              ✕
+            </button>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            value={selectedCity}
+            onChange={(e) => setSelectedCity(e.target.value)}
+            className="bg-[#FBFBFD] border border-[#E5E5EA] rounded-xl px-3 py-2 text-xs text-[#1D1D1F] focus:outline-none"
+          >
+            <option value="All">All Cities</option>
+            {allCities.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={selectedSkillFilter}
+            onChange={(e) => setSelectedSkillFilter(e.target.value)}
+            className="bg-[#FBFBFD] border border-[#E5E5EA] rounded-xl px-3 py-2 text-xs text-[#1D1D1F] focus:outline-none"
+          >
+            <option value="All">All Skills</option>
+            {allSkills.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <span className="text-xs text-[#86868B] font-medium w-full md:w-auto text-right">
+          Showing {filteredVolunteers.length} of {volunteers.length}
+        </span>
+      </div>
+
+      {/* Table Card */}
+      <div className="bg-white border border-[#E5E5EA] rounded-3xl overflow-hidden shadow-sm">
+        {loading ? (
+          <div className="py-16 text-center text-sm text-[#86868B]">
+            Loading volunteers from Cloud Firestore...
+          </div>
+        ) : filteredVolunteers.length === 0 ? (
+          <div className="py-16 text-center text-sm text-[#86868B]">
+            No volunteers matched your current filters.
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-[#FBFBFD] border-b border-[#E5E5EA] text-[#86868B] uppercase font-semibold text-[11px] tracking-wider">
+                <tr>
+                  <th className="py-3 px-4">Volunteer</th>
+                  <th className="py-3 px-4">City / Role</th>
+                  <th className="py-3 px-4">Skills (Tags)</th>
+                  <th className="py-3 px-4">Availability</th>
+                  <th className="py-3 px-4">CASL Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#F2F2F7]">
+                {filteredVolunteers.map((v) => (
+                  <tr key={v.id || v.email} className="hover:bg-[#F9F9FB] transition">
+                    <td className="py-3.5 px-4">
+                      <div className="font-semibold text-sm text-[#1D1D1F]">
+                        {v.firstName || "Contributor"} {v.lastName || ""}
+                      </div>
+                      <div className="text-xs text-[#86868B] font-mono">
+                        {v.email}
+                      </div>
+                      {v.tel && (
+                        <div className="text-[11px] text-[#86868B] font-mono mt-0.5">
+                          📞 {v.tel}
+                        </div>
+                      )}
+                    </td>
+                    <td className="py-3.5 px-4 text-[#1D1D1F]">
+                      <div className="font-medium">{v.city || "Saint John, NB"}</div>
+                      <span className="inline-block mt-0.5 px-2 py-0.5 bg-[#F2F2F7] text-[#1D1D1F] rounded-md text-[10px] font-medium">
+                        {v.role || "Volunteer"}
+                      </span>
+                    </td>
+                    <td className="py-3.5 px-4">
+                      <div className="flex flex-wrap gap-1 max-w-sm">
+                        {(v.skills || []).map((skill) => (
+                          <span
+                            key={skill}
+                            className="px-2 py-0.5 bg-[#EBF3FF] text-[#0071E3] rounded-md text-[11px] font-medium"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </td>
+                    <td className="py-3.5 px-4 text-[#48484A]">
+                      <div className="font-medium">
+                        {(v.availability?.days || []).join(", ") || "Flexible"}
+                      </div>
+                      <div className="text-[11px] text-[#86868B]">
+                        {v.availability?.hoursPerWeek || "1-3 hrs/wk"}
+                      </div>
+                    </td>
+                    <td className="py-3.5 px-4">
+                      {v.consent?.caslEmailOptIn ? (
+                        <span className="inline-flex items-center gap-1 text-emerald-600 font-semibold bg-emerald-50 px-2 py-1 rounded-md text-[11px]">
+                          ✓ Express Opt-In
+                        </span>
+                      ) : (
+                        <span className="text-[#86868B] text-[11px]">
+                          Pending
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
