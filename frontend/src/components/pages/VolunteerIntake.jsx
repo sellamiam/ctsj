@@ -31,6 +31,25 @@ const CITIES = [
   "Other / Remote",
 ];
 
+export function formatPhoneNumber(value) {
+  if (!value) return "";
+  const digits = value.replace(/\D/g, "");
+
+  // If user enters leading 1 (North American country code)
+  if (digits.length > 10 && digits.startsWith("1")) {
+    const trimmed = digits.slice(1, 11);
+    if (trimmed.length <= 3) return "1-" + trimmed;
+    if (trimmed.length <= 6) return "1-" + trimmed.slice(0, 3) + "-" + trimmed.slice(3);
+    return "1-" + trimmed.slice(0, 3) + "-" + trimmed.slice(3, 6) + "-" + trimmed.slice(6, 10);
+  }
+
+  // 10 digits or fewer
+  const trimmed = digits.slice(0, 10);
+  if (trimmed.length <= 3) return trimmed;
+  if (trimmed.length <= 6) return trimmed.slice(0, 3) + "-" + trimmed.slice(3);
+  return trimmed.slice(0, 3) + "-" + trimmed.slice(3, 6) + "-" + trimmed.slice(6, 10);
+}
+
 export default function VolunteerIntakeForm({ kioskMode = false }) {
   // Mandatory fields
   const [email, setEmail] = useState("");
@@ -101,7 +120,7 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
         setIsExistingUser(true);
         if (profile.firstName) setFirstName(profile.firstName);
         if (profile.lastName) setLastName(profile.lastName);
-        if (profile.tel) setTel(profile.tel);
+        if (profile.tel) setTel(formatPhoneNumber(profile.tel));
         if (profile.role) setRole(profile.role);
         if (profile.city) setCity(profile.city);
         if (profile.skills?.length) setSelectedSkills(profile.skills);
@@ -111,6 +130,16 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
       }
     } catch (err) {
       console.log("Email check notice:", err);
+    }
+  };
+
+  // Phone Number Formatter
+  const handlePhoneChange = (e) => {
+    const input = e.target.value;
+    if (tel.length > input.length && input.endsWith("-")) {
+      setTel(formatPhoneNumber(input.slice(0, -1)));
+    } else {
+      setTel(formatPhoneNumber(input));
     }
   };
 
@@ -301,8 +330,9 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
                 <input
                   type="tel"
                   value={tel}
-                  onChange={(e) => setTel(e.target.value)}
+                  onChange={handlePhoneChange}
                   placeholder="506-555-0199"
+                  maxLength={14}
                   className="w-full px-3.5 py-2.5 bg-[#FBFBFD] border border-[#E5E5EA] rounded-xl text-sm text-[#1D1D1F] placeholder-[#86868B]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071E3]/30 focus:border-[#0071E3] transition"
                 />
               </div>
