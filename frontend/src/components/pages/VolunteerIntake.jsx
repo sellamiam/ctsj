@@ -55,6 +55,7 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
   const [skillQuery, setSkillQuery] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [showBioModal, setShowBioModal] = useState(false);
+  const [showTermsModal, setShowTermsModal] = useState(false);
   const [bioText, setBioText] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -591,9 +592,13 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
               />
               <span className="text-xs text-[#86868B] leading-relaxed">
                 I agree to the{" "}
-                <span className="text-[#1D1D1F] font-medium underline">
+                <button
+                  type="button"
+                  onClick={() => setShowTermsModal(true)}
+                  className="text-[#0071E3] hover:text-[#0077ED] font-medium underline inline p-0 bg-transparent border-0 cursor-pointer text-xs"
+                >
                   Volunteer Terms & Community Guidelines
-                </span>{" "}
+                </button>{" "}
                 <span className="text-[#0071E3]">*</span>
               </span>
             </label>
@@ -679,6 +684,88 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
                   className="px-5 py-2 bg-[#1D1D1F] text-white text-xs font-medium rounded-xl hover:bg-black transition"
                 >
                   Extract Skills
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Volunteer Terms & Community Guidelines Modal */}
+        {showTermsModal && (
+          <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+            <div className="bg-white max-w-xl w-full max-h-[85vh] rounded-3xl p-6 border border-[#E5E5EA] shadow-2xl flex flex-col space-y-4">
+              <div className="flex items-center justify-between border-b border-[#F2F2F7] pb-3">
+                <h3 className="text-base sm:text-lg font-semibold text-[#1D1D1F]">
+                  Volunteer Terms & Community Guidelines
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setShowTermsModal(false)}
+                  className="text-sm text-[#86868B] hover:text-[#1D1D1F] p-1.5 rounded-lg hover:bg-[#F2F2F7] transition"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div className="overflow-y-auto space-y-4 text-xs text-[#48484A] leading-relaxed pr-1">
+                <div className="bg-[#F5F9FF] p-3.5 rounded-2xl border border-[#D0E2FF] text-[#0071E3] font-medium">
+                  Civic Tech Saint John (CTSJ) is a volunteer-driven grassroots collective. We build open-source tools and digital solutions for Greater Saint John non-profits, public services, and community members.
+                </div>
+
+                <div>
+                  <h4 className="font-semibold text-sm text-[#1D1D1F] mb-1">
+                    1. Inclusive Code of Conduct
+                  </h4>
+                  <p>
+                    We provide a safe, respectful, harassment-free environment for everyone regardless of gender, sexual orientation, disability, physical appearance, race, ethnicity, or technical skill level. We prioritize empathy, active listening, and constructive collaboration.
+                  </p>
+                </div>
+
+                <div>
+                  <h4 className="font-semibold text-sm text-[#1D1D1F] mb-1">
+                    2. Open Source & Public Benefit
+                  </h4>
+                  <p>
+                    Code, designs, and materials created within CTSJ projects are generally developed under open-source licenses (such as MIT or Apache 2.0) to maximize public accessibility and civic benefit for our community.
+                  </p>
+                </div>
+
+                <div>
+                  <h4 className="font-semibold text-sm text-[#1D1D1F] mb-1">
+                    3. Volunteer Autonomy & Commitment
+                  </h4>
+                  <p>
+                    Volunteering is flexible and self-directed. You choose the projects you join and the hours you contribute. You are free to pause, scale back, or transition your contributions at any time by communicating with your project lead.
+                  </p>
+                </div>
+
+                <div>
+                  <h4 className="font-semibold text-sm text-[#1D1D1F] mb-1">
+                    4. Privacy & Ethical Data Stewardship
+                  </h4>
+                  <p>
+                    We handle community and partner data responsibly. You agree to protect confidential non-profit data and adhere to Canadian privacy guidelines (PIPEDA / CASL). CTSJ never sells your personal contact information to third parties.
+                  </p>
+                </div>
+              </div>
+
+              <div className="border-t border-[#F2F2F7] pt-3 flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  onClick={() => setShowTermsModal(false)}
+                  className="px-4 py-2 text-xs font-medium text-[#86868B] hover:text-[#1D1D1F] transition"
+                >
+                  Close
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTermsAccepted(true);
+                    setShowTermsModal(false);
+                  }}
+                  className="px-5 py-2.5 bg-[#0071E3] text-white text-xs font-semibold rounded-xl hover:bg-[#0077ED] active:scale-95 transition shadow-sm"
+                >
+                  I Understand & Accept Guidelines
                 </button>
               </div>
             </div>
