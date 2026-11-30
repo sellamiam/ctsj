@@ -1,12 +1,15 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { getAllVolunteers } from "@/services/retrievalService";
 
-export default function VolunteerDatabase({ onSelectSkillForMatching }) {
+export default function VolunteerDatabase() {
   const [volunteers, setVolunteers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCity, setSelectedCity] = useState("All");
   const [selectedSkillFilter, setSelectedSkillFilter] = useState("All");
+  const [selectedIds, setSelectedIds] = useState(new Set());
+
+  const headerCheckboxRef = useRef(null);
 
   useEffect(() => {
     async function loadData() {
@@ -55,11 +58,80 @@ export default function VolunteerDatabase({ onSelectSkillForMatching }) {
     });
   }, [volunteers, searchQuery, selectedCity, selectedSkillFilter]);
 
-  // CASL CSV Export
-  const exportCASLList = () => {
-    const optInVolunteers = volunteers.filter(
-      (v) => v.consent?.caslEmailOptIn === true || v.caslConsent === true
+  // Selection states for filtered rows
+  const allFilteredSelected = useMemo(() => {
+    return (
+      filteredVolunteers.length > 0 &&
+      filteredVolunteers.every((v) => selectedIds.has(v.id || v.email))
     );
+  }, [filteredVolunteers, selectedIds]);
+
+  const someFilteredSelected = useMemo(() => {
+    return (
+      filteredVolunteers.some((v) => selectedIds.has(v.id || v.email)) &&
+      !allFilteredSelected
+    );
+  }, [filteredVolunteers, selectedIds, allFilteredSelected]);
+
+  // Update indeterminate state on header checkbox
+  useEffect(() => {
+    if (headerCheckboxRef.current) {
+      headerCheckboxRef.current.indeterminate = someFilteredSelected;
+    }
+  }, [someFilteredSelected]);
+
+  // Toggle single row selection
+  const toggleSelectOne = (id) => {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  // Toggle select all filtered
+  const toggleSelectAllFiltered = () => {
+    if (allFilteredSelected) {
+      // Deselect filtered
+      setSelectedIds((prev) => {
+        const next = new Set(prev);
+        filteredVolunteers.forEach((v) => next.delete(v.id || v.email));
+        return next;
+      });
+    } else {
+      // Select all filtered
+      setSelectedIds((prev) => {
+        const next = new Set(prev);
+        filteredVolunteers.forEach((v) => next.add(v.id || v.email));
+        return next;
+      });
+    }
+  };
+
+  const selectAllFiltered = () => {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      filteredVolunteers.forEach((v) => next.add(v.id || v.email));
+      return next;
+    });
+  };
+
+  const deselectAll = () => {
+    setSelectedIds(new Set());
+  };
+
+  // CSV Export logic (supports selected rows or all filtered rows)
+  const exportCASLList = () => {
+    const targetVolunteers =
+      selectedIds.size > 0
+        ? volunteers.filter((v) => selectedIds.has(v.id || v.email))
+        : filteredVolunteers;
+
+    if (targetVolunteers.length === 0) {
+      alert("No volunteers available to export.");
+      return;
+    }
 
     const headers = [
       "First Name",
@@ -73,19 +145,17 @@ export default function VolunteerDatabase({ onSelectSkillForMatching }) {
       "Consent Date",
     ];
 
-    const rows = (optInVolunteers.length > 0 ? optInVolunteers : volunteers).map(
-      (v) => [
-        `"${v.firstName || ""}"`,
-        `"${v.lastName || ""}"`,
-        `"${v.email || ""}"`,
-        `"${v.tel || ""}"`,
-        `"${v.city || ""}"`,
-        `"${v.role || ""}"`,
-        `"${(v.skills || []).join(", ")}"`,
-        v.consent?.caslEmailOptIn ? '"Express Opt-In"' : '"Implicit / Pending"',
-        `"${v.consent?.consentTimestamp || new Date().toISOString()}"`,
-      ]
-    );
+    const rows = targetVolunteers.map((v) => [
+      `"${v.firstName || ""}"`,
+      `"${v.lastName || ""}"`,
+      `"${v.email || ""}"`,
+      `"${v.tel || ""}"`,
+      `"${v.city || ""}"`,
+      `"${v.role || ""}"`,
+      `"${(v.skills || []).join(", ")}"`,
+      v.consent?.caslEmailOptIn ? '"Express Opt-In"' : '"Implicit / Pending"',
+      `"${v.consent?.consentTimestamp || new Date().toISOString()}"`,
+    ]);
 
     const csvContent =
       "data:text/csv;charset=utf-8," +
@@ -96,7 +166,7 @@ export default function VolunteerDatabase({ onSelectSkillForMatching }) {
     link.setAttribute("href", encodedUri);
     link.setAttribute(
       "download",
-      `ctsj_casl_mailing_list_${new Date().toISOString().slice(0, 10)}.csv`
+      `ctsj_volunteers_export_${new Date().toISOString().slice(0, 10)}.csv`
     );
     document.body.appendChild(link);
     link.click();
@@ -122,9 +192,12 @@ export default function VolunteerDatabase({ onSelectSkillForMatching }) {
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={exportCASLList}
-            className="px-4 py-2 bg-[#0071E3] text-white text-xs font-semibold rounded-xl hover:bg-[#0077ED] active:scale-95 transition shadow-sm flex items-center gap-1.5"
+            className="px-4 py-2.5 bg-[#0071E3] text-white text-xs font-semibold rounded-xl hover:bg-[#0077ED] active:scale-95 transition shadow-sm flex items-center gap-1.5"
           >
-            <span>✉️</span> Export CASL Mailing List (.CSV)
+            <span>✉️</span>
+            {selectedIds.size > 0
+              ? `Export Selected (${selectedIds.size}) to CSV`
+              : `Export All Filtered (${filteredVolunteers.length}) to CSV`}
           </button>
         </div>
       </div>
@@ -183,6 +256,45 @@ export default function VolunteerDatabase({ onSelectSkillForMatching }) {
         </span>
       </div>
 
+      {/* Selection Action Banner (appears when rows are selected) */}
+      {selectedIds.size > 0 && (
+        <div className="bg-[#EBF3FF] border border-[#B9E0FF] rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs animate-fadeIn">
+          <div className="flex items-center gap-2 text-[#0071E3] font-semibold">
+            <span>✓</span>
+            <span>
+              {selectedIds.size} volunteer{selectedIds.size > 1 ? "s" : ""}{" "}
+              selected
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {!allFilteredSelected && (
+              <button
+                type="button"
+                onClick={selectAllFiltered}
+                className="px-2.5 py-1 bg-white border border-[#B9E0FF] text-[#0071E3] font-medium rounded-lg hover:bg-[#F2F7FF] transition"
+              >
+                Select all {filteredVolunteers.length} filtered
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={deselectAll}
+              className="px-2.5 py-1 bg-white border border-[#E5E5EA] text-[#86868B] hover:text-[#1D1D1F] font-medium rounded-lg transition"
+            >
+              Clear selection
+            </button>
+            <button
+              type="button"
+              onClick={exportCASLList}
+              className="px-3 py-1 bg-[#0071E3] text-white font-semibold rounded-lg hover:bg-[#0077ED] transition shadow-xs"
+            >
+              Export Selected ({selectedIds.size})
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Table Card */}
       <div className="bg-white border border-[#E5E5EA] rounded-3xl overflow-hidden shadow-sm">
         {loading ? (
@@ -198,6 +310,16 @@ export default function VolunteerDatabase({ onSelectSkillForMatching }) {
             <table className="w-full text-left text-xs">
               <thead className="bg-[#FBFBFD] border-b border-[#E5E5EA] text-[#86868B] uppercase font-semibold text-[11px] tracking-wider">
                 <tr>
+                  <th className="py-3 px-4 w-10 text-center">
+                    <input
+                      ref={headerCheckboxRef}
+                      type="checkbox"
+                      checked={allFilteredSelected}
+                      onChange={toggleSelectAllFiltered}
+                      title="Select all filtered rows"
+                      className="w-4 h-4 rounded text-[#0071E3] focus:ring-[#0071E3] border-[#E5E5EA] cursor-pointer"
+                    />
+                  </th>
                   <th className="py-3 px-4">Volunteer</th>
                   <th className="py-3 px-4">City / Role</th>
                   <th className="py-3 px-4">Skills (Tags)</th>
@@ -206,60 +328,86 @@ export default function VolunteerDatabase({ onSelectSkillForMatching }) {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F2F2F7]">
-                {filteredVolunteers.map((v) => (
-                  <tr key={v.id || v.email} className="hover:bg-[#F9F9FB] transition">
-                    <td className="py-3.5 px-4">
-                      <div className="font-semibold text-sm text-[#1D1D1F]">
-                        {v.firstName || "Contributor"} {v.lastName || ""}
-                      </div>
-                      <div className="text-xs text-[#86868B] font-mono">
-                        {v.email}
-                      </div>
-                      {v.tel && (
-                        <div className="text-[11px] text-[#86868B] font-mono mt-0.5">
-                          📞 {v.tel}
+                {filteredVolunteers.map((v) => {
+                  const rowId = v.id || v.email;
+                  const isSelected = selectedIds.has(rowId);
+                  return (
+                    <tr
+                      key={rowId}
+                      onClick={() => toggleSelectOne(rowId)}
+                      className={`cursor-pointer transition ${
+                        isSelected
+                          ? "bg-[#F5F9FF] border-l-4 border-l-[#0071E3]"
+                          : "hover:bg-[#F9F9FB]"
+                      }`}
+                    >
+                      <td
+                        className="py-3.5 px-4 w-10 text-center"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={isSelected}
+                          onChange={() => toggleSelectOne(rowId)}
+                          className="w-4 h-4 rounded text-[#0071E3] focus:ring-[#0071E3] border-[#E5E5EA] cursor-pointer"
+                        />
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <div className="font-semibold text-sm text-[#1D1D1F]">
+                          {v.firstName || "Contributor"} {v.lastName || ""}
                         </div>
-                      )}
-                    </td>
-                    <td className="py-3.5 px-4 text-[#1D1D1F]">
-                      <div className="font-medium">{v.city || "Saint John, NB"}</div>
-                      <span className="inline-block mt-0.5 px-2 py-0.5 bg-[#F2F2F7] text-[#1D1D1F] rounded-md text-[10px] font-medium">
-                        {v.role || "Volunteer"}
-                      </span>
-                    </td>
-                    <td className="py-3.5 px-4">
-                      <div className="flex flex-wrap gap-1 max-w-sm">
-                        {(v.skills || []).map((skill) => (
-                          <span
-                            key={skill}
-                            className="px-2 py-0.5 bg-[#EBF3FF] text-[#0071E3] rounded-md text-[11px] font-medium"
-                          >
-                            {skill}
+                        <div className="text-xs text-[#86868B] font-mono">
+                          {v.email}
+                        </div>
+                        {v.tel && (
+                          <div className="text-[11px] text-[#86868B] font-mono mt-0.5">
+                            📞 {v.tel}
+                          </div>
+                        )}
+                      </td>
+                      <td className="py-3.5 px-4 text-[#1D1D1F]">
+                        <div className="font-medium">
+                          {v.city || "Saint John, NB"}
+                        </div>
+                        <span className="inline-block mt-0.5 px-2 py-0.5 bg-[#F2F2F7] text-[#1D1D1F] rounded-md text-[10px] font-medium">
+                          {v.role || "Volunteer"}
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <div className="flex flex-wrap gap-1 max-w-sm">
+                          {(v.skills || []).map((skill) => (
+                            <span
+                              key={skill}
+                              className="px-2 py-0.5 bg-[#EBF3FF] text-[#0071E3] rounded-md text-[11px] font-medium"
+                            >
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
+                      </td>
+                      <td className="py-3.5 px-4 text-[#48484A]">
+                        <div className="font-medium">
+                          {(v.availability?.days || []).join(", ") ||
+                            "Flexible"}
+                        </div>
+                        <div className="text-[11px] text-[#86868B]">
+                          {v.availability?.hoursPerWeek || "1-3 hrs/wk"}
+                        </div>
+                      </td>
+                      <td className="py-3.5 px-4">
+                        {v.consent?.caslEmailOptIn ? (
+                          <span className="inline-flex items-center gap-1 text-emerald-600 font-semibold bg-emerald-50 px-2 py-1 rounded-md text-[11px]">
+                            ✓ Express Opt-In
                           </span>
-                        ))}
-                      </div>
-                    </td>
-                    <td className="py-3.5 px-4 text-[#48484A]">
-                      <div className="font-medium">
-                        {(v.availability?.days || []).join(", ") || "Flexible"}
-                      </div>
-                      <div className="text-[11px] text-[#86868B]">
-                        {v.availability?.hoursPerWeek || "1-3 hrs/wk"}
-                      </div>
-                    </td>
-                    <td className="py-3.5 px-4">
-                      {v.consent?.caslEmailOptIn ? (
-                        <span className="inline-flex items-center gap-1 text-emerald-600 font-semibold bg-emerald-50 px-2 py-1 rounded-md text-[11px]">
-                          ✓ Express Opt-In
-                        </span>
-                      ) : (
-                        <span className="text-[#86868B] text-[11px]">
-                          Pending
-                        </span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
+                        ) : (
+                          <span className="text-[#86868B] text-[11px]">
+                            Pending
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
