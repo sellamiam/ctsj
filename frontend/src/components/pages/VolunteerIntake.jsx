@@ -31,22 +31,28 @@ const CITIES = [
   "Other / Remote",
 ];
 
-export function formatPhoneNumber(value) {
+export function formatPhoneNumber(value, previousValue = "") {
   if (!value) return "";
+  const isDeleting = previousValue && value.length < previousValue.length;
   const digits = value.replace(/\D/g, "");
+  if (!digits) return "";
 
   // If user enters leading 1 (North American country code)
   if (digits.length > 10 && digits.startsWith("1")) {
     const trimmed = digits.slice(1, 11);
-    if (trimmed.length <= 3) return "1-" + trimmed;
-    if (trimmed.length <= 6) return "1-" + trimmed.slice(0, 3) + "-" + trimmed.slice(3);
+    if (trimmed.length < 3) return "1-" + trimmed;
+    if (trimmed.length === 3) return isDeleting ? "1-" + trimmed : "1-" + trimmed + "-";
+    if (trimmed.length < 6) return "1-" + trimmed.slice(0, 3) + "-" + trimmed.slice(3);
+    if (trimmed.length === 6) return isDeleting ? "1-" + trimmed.slice(0, 3) + "-" + trimmed.slice(3) : "1-" + trimmed.slice(0, 3) + "-" + trimmed.slice(3) + "-";
     return "1-" + trimmed.slice(0, 3) + "-" + trimmed.slice(3, 6) + "-" + trimmed.slice(6, 10);
   }
 
   // 10 digits or fewer
   const trimmed = digits.slice(0, 10);
-  if (trimmed.length <= 3) return trimmed;
-  if (trimmed.length <= 6) return trimmed.slice(0, 3) + "-" + trimmed.slice(3);
+  if (trimmed.length < 3) return trimmed;
+  if (trimmed.length === 3) return isDeleting ? trimmed : trimmed + "-";
+  if (trimmed.length < 6) return trimmed.slice(0, 3) + "-" + trimmed.slice(3);
+  if (trimmed.length === 6) return isDeleting ? trimmed.slice(0, 3) + "-" + trimmed.slice(3) : trimmed.slice(0, 3) + "-" + trimmed.slice(3) + "-";
   return trimmed.slice(0, 3) + "-" + trimmed.slice(3, 6) + "-" + trimmed.slice(6, 10);
 }
 
@@ -135,12 +141,15 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
 
   // Phone Number Formatter
   const handlePhoneChange = (e) => {
-    const input = e.target.value;
-    if (tel.length > input.length && input.endsWith("-")) {
-      setTel(formatPhoneNumber(input.slice(0, -1)));
-    } else {
-      setTel(formatPhoneNumber(input));
+    let input = e.target.value;
+    const isDeleting = tel && input.length < tel.length;
+
+    // If user hit backspace on a trailing dash, also drop the preceding digit
+    if (isDeleting && tel.endsWith("-") && input === tel.slice(0, -1)) {
+      input = input.slice(0, -1);
     }
+
+    setTel(formatPhoneNumber(input, tel));
   };
 
   // Add / Remove Skills
