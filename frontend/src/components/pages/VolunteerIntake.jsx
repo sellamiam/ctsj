@@ -53,6 +53,7 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
   // UI state
   const [isExistingUser, setIsExistingUser] = useState(false);
   const [skillQuery, setSkillQuery] = useState("");
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [showBioModal, setShowBioModal] = useState(false);
   const [bioText, setBioText] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -61,6 +62,24 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
   const [kioskCountdown, setKioskCountdown] = useState(10);
 
   const autocompleteRef = useRef(null);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (
+        autocompleteRef.current &&
+        !autocompleteRef.current.contains(event.target)
+      ) {
+        setIsDropdownOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("touchstart", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside);
+    };
+  }, []);
 
   // Handle skill search autocomplete
   const skillSuggestions = useMemo(() => {
@@ -96,10 +115,13 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
 
   // Add / Remove Skills
   const addSkill = (skillLabel) => {
-    if (!selectedSkills.includes(skillLabel)) {
-      setSelectedSkills([...selectedSkills, skillLabel]);
+    const trimmed = (skillLabel || "").trim();
+    if (!trimmed) return;
+    if (!selectedSkills.includes(trimmed)) {
+      setSelectedSkills([...selectedSkills, trimmed]);
     }
     setSkillQuery("");
+    setIsDropdownOpen(false);
   };
 
   const removeSkill = (skillLabel) => {
@@ -108,8 +130,8 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
 
   // Extract from bio
   const handleBioExtract = () => {
-    const extractedKeys = parseSkillsFromText(bioText);
-    const newLabels = extractedKeys.map((k) => SKILL_TAXONOMY[k].label);
+    const extracted = parseSkillsFromText(bioText);
+    const newLabels = extracted.map((k) => (SKILL_TAXONOMY[k]?.label || k));
     const merged = Array.from(new Set([...selectedSkills, ...newLabels]));
     setSelectedSkills(merged);
     setShowBioModal(false);
@@ -403,17 +425,79 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
 
             {/* Autocomplete Search Input */}
             <div className="relative" ref={autocompleteRef}>
-              <input
-                type="text"
-                value={skillQuery}
-                onChange={(e) => setSkillQuery(e.target.value)}
-                placeholder="Type a skill (e.g. Python, Figma, GIS, Public Speaking)..."
-                className="w-full px-3.5 py-2.5 bg-[#FBFBFD] border border-[#E5E5EA] rounded-xl text-sm text-[#1D1D1F] placeholder-[#86868B]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071E3]/30 focus:border-[#0071E3] transition"
-              />
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={skillQuery}
+                  onFocus={() => setIsDropdownOpen(true)}
+                  onChange={(e) => {
+                    setSkillQuery(e.target.value);
+                    setIsDropdownOpen(true);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      const trimmed = skillQuery.trim();
+                      if (trimmed.length > 0) {
+                        const topMatch = skillSuggestions[0];
+                        if (
+                          topMatch &&
+                          topMatch.label.toLowerCase() === trimmed.toLowerCase()
+                        ) {
+                          addSkill(topMatch.label);
+                        } else {
+                          addSkill(trimmed);
+                        }
+                      }
+                    }
+                  }}
+                  placeholder="Type a skill (e.g. Project Management, Python, Figma, GIS)..."
+                  className="flex-1 px-3.5 py-2.5 bg-[#FBFBFD] border border-[#E5E5EA] rounded-xl text-sm text-[#1D1D1F] placeholder-[#86868B]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071E3]/30 focus:border-[#0071E3] transition"
+                />
+                {skillQuery.trim().length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const trimmed = skillQuery.trim();
+                      if (trimmed.length > 0) {
+                        const topMatch = skillSuggestions[0];
+                        if (
+                          topMatch &&
+                          topMatch.label.toLowerCase() === trimmed.toLowerCase()
+                        ) {
+                          addSkill(topMatch.label);
+                        } else {
+                          addSkill(trimmed);
+                        }
+                      }
+                    }}
+                    className="px-4 py-2.5 bg-[#0071E3] text-white rounded-xl text-sm font-semibold hover:bg-[#0077ED] active:scale-95 transition shrink-0 shadow-sm"
+                  >
+                    Add
+                  </button>
+                )}
+              </div>
 
               {/* Floating Dropdown */}
-              {skillSuggestions.length > 0 && (
-                <div className="absolute left-0 right-0 mt-1.5 bg-white border border-[#E5E5EA] rounded-2xl shadow-lg z-20 overflow-hidden divide-y divide-[#F2F2F7]">
+              {isDropdownOpen && skillQuery.trim().length > 0 && (
+                <div className="absolute left-0 right-0 mt-1.5 bg-white border border-[#E5E5EA] rounded-2xl shadow-xl z-50 overflow-hidden max-h-64 overflow-y-auto divide-y divide-[#F2F2F7]">
+                  {/* Option to add custom skill if not already selected */}
+                  {!selectedSkills.includes(skillQuery.trim()) && (
+                    <button
+                      type="button"
+                      onClick={() => addSkill(skillQuery.trim())}
+                      className="w-full px-4 py-3 text-left text-sm bg-[#F5F9FF] hover:bg-[#EBF3FF] flex items-center justify-between text-[#0071E3] font-medium transition"
+                    >
+                      <span className="flex items-center gap-1.5">
+                        <span className="text-base font-bold">+</span> Add &ldquo;{skillQuery.trim()}&rdquo;
+                      </span>
+                      <span className="text-xs text-[#0071E3] bg-white border border-[#B8D7FF] px-2 py-0.5 rounded-md font-medium">
+                        Custom Skill
+                      </span>
+                    </button>
+                  )}
+
+                  {/* Taxonomy matches */}
                   {skillSuggestions.map((item) => (
                     <button
                       key={item.id}
