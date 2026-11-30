@@ -1,79 +1,110 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import VolunteerIntakeForm from "./components/pages/VolunteerIntake";
 import VolunteerDatabase from "./components/pages/VolunteerDatabase";
 import ProjectsHub from "./components/pages/ProjectsHub";
 import LOGO from "./components/Logo";
 
 function App() {
-  const [activeTab, setActiveTab] = useState("intake"); // "intake" | "volunteers" | "projects"
+  // Determine view based on URL pathname or query parameters
+  const getViewFromUrl = () => {
+    const path = window.location.pathname.toLowerCase();
+    const params = new URLSearchParams(window.location.search);
+    const viewParam = (params.get("view") || params.get("page") || "").toLowerCase();
 
+    if (
+      path.includes("volunteer") ||
+      viewParam === "volunteers" ||
+      viewParam === "database"
+    ) {
+      return "volunteers";
+    }
+    if (
+      path.includes("project") ||
+      viewParam === "projects" ||
+      viewParam === "sync"
+    ) {
+      return "projects";
+    }
+    return "intake";
+  };
+
+  const [currentView, setCurrentView] = useState(getViewFromUrl);
+
+  const navigateTo = (view, path) => {
+    window.history.pushState({}, "", path);
+    setCurrentView(view);
+    window.scrollTo(0, 0);
+  };
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentView(getViewFromUrl());
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  // 1. PUBLIC INTAKE FORM (Clean, standalone, zero admin presence)
+  if (currentView === "intake") {
+    return <VolunteerIntakeForm />;
+  }
+
+  // 2. ORGANIZER ADMIN CONSOLE (Hidden behind separate dedicated URLs)
   return (
     <div className="min-h-screen bg-[#F5F5F7] text-[#1D1D1F] flex flex-col font-sans">
-      {/* Top Global Navigation Bar */}
-      <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-[#E5E5EA]">
-        <div className="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-          {/* Logo & Platform Name */}
-          <div className="flex items-center gap-3">
-            <LOGO className="w-6 h-6 text-[#1D1D1F]" />
-            <div>
-              <span className="font-bold text-sm tracking-tight text-[#1D1D1F]">
-                CIVIC TECH SAINT JOHN
-              </span>
-              <span className="hidden sm:inline-block ml-2 text-[10px] bg-[#EBF3FF] text-[#0071E3] font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider">
-                Platform
-              </span>
-            </div>
+      {/* Discreet Organizer Header */}
+      <header className="bg-white border-b border-[#E5E5EA] sticky top-0 z-40 shadow-xs">
+        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3 text-xs">
+          <div className="flex items-center gap-2.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span className="font-bold text-sm tracking-tight text-[#1D1D1F]">
+              CTSJ Organizer Console
+            </span>
           </div>
 
-          {/* Navigation Pill Switcher */}
-          <nav className="flex items-center bg-[#F2F2F7] p-1 rounded-2xl gap-1">
+          <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => setActiveTab("intake")}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
-                activeTab === "intake"
-                  ? "bg-white text-[#1D1D1F] shadow-xs"
+              onClick={() => navigateTo("volunteers", "/admin/volunteers")}
+              className={`px-3 py-1.5 rounded-xl font-medium transition ${
+                currentView === "volunteers"
+                  ? "bg-[#1D1D1F] text-white shadow-xs"
                   : "text-[#86868B] hover:text-[#1D1D1F]"
               }`}
             >
-              ✍️ Intake Form
+              👥 Volunteers Database
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab("volunteers")}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
-                activeTab === "volunteers"
-                  ? "bg-white text-[#1D1D1F] shadow-xs"
+              onClick={() => navigateTo("projects", "/admin/projects")}
+              className={`px-3 py-1.5 rounded-xl font-medium transition ${
+                currentView === "projects"
+                  ? "bg-[#1D1D1F] text-white shadow-xs"
                   : "text-[#86868B] hover:text-[#1D1D1F]"
               }`}
             >
-              👥 Volunteer Database
+              📁 Projects Hub
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab("projects")}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
-                activeTab === "projects"
-                  ? "bg-white text-[#1D1D1F] shadow-xs"
-                  : "text-[#86868B] hover:text-[#1D1D1F]"
-              }`}
+              onClick={() => navigateTo("intake", "/")}
+              className="ml-2 px-3 py-1.5 bg-[#F2F2F7] hover:bg-[#E5E5EA] text-[#1D1D1F] rounded-xl font-semibold transition"
             >
-              📁 Projects & Sync Hub
+              ↗ Public Form
             </button>
-          </nav>
+          </div>
         </div>
       </header>
 
-      {/* Main Content Area */}
+      {/* Organizer Views */}
       <main className="flex-1">
-        {activeTab === "intake" && <VolunteerIntakeForm />}
-        {activeTab === "volunteers" && <VolunteerDatabase />}
-        {activeTab === "projects" && <ProjectsHub />}
+        {currentView === "volunteers" && <VolunteerDatabase />}
+        {currentView === "projects" && <ProjectsHub />}
       </main>
 
-      {/* Footer */}
+      {/* Admin Footer */}
       <footer className="py-6 text-center text-xs text-[#86868B] border-t border-[#E5E5EA] bg-white">
-        Civic Tech Saint John &bull; Built with Technology & Social Good &bull; Powered by Google Cloud Firestore
+        Civic Tech Saint John &bull; Organizer Console &bull; Connected to Cloud Firestore
       </footer>
     </div>
   );
