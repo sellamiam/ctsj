@@ -1,70 +1,56 @@
-import { useState } from "react";
-
-const INITIAL_PROJECTS = [
-  {
-    id: "PRJ-001",
-    name: "Affordable Housing Directory",
-    desc: "Interactive map and registry of non-profit and transitional housing in Greater Saint John.",
-    status: "Active",
-    lead: "Alex Chen",
-    neededSkills: ["React", "GIS & Mapping", "UI / UX Design", "Community Outreach"],
-    channel: "#housing-map",
-    repo: "github.com/ctsj/housing-map",
-    lastSynced: "Just now",
-  },
-  {
-    id: "PRJ-002",
-    name: "Saint John Transit Route Bot",
-    desc: "Automated SMS, Web & mobile notification bot tracking Saint John Transit service alerts & delays.",
-    status: "Active",
-    lead: "Sarah Taylor",
-    neededSkills: ["Python", "Twilio / SMS", "Web Development", "Data Analysis"],
-    channel: "#transit-bot",
-    repo: "github.com/ctsj/transit-bot",
-    lastSynced: "5m ago",
-  },
-  {
-    id: "PRJ-003",
-    name: "Seniors Digital Literacy Toolkit",
-    desc: "Step-by-step printable and tablet-optimized guides for local seniors navigating online provincial services.",
-    status: "Planning",
-    lead: "Marcus Bell",
-    neededSkills: ["Technical Writing", "Curriculum Development", "Graphic Design", "Digital Literacy Tutoring"],
-    channel: "#digital-literacy",
-    repo: "docs.google.com/toolkit",
-    lastSynced: "12m ago",
-  },
-  {
-    id: "PRJ-004",
-    name: "Open Civic Data Catalog",
-    desc: "Central open repository indexing municipal datasets, geospatial layers, and civic statistics for Saint John.",
-    status: "Active",
-    lead: "Jane Doe",
-    neededSkills: ["Open Data & Web Scraping", "Python Data Science (Pandas / NumPy)", "PostgreSQL", "GIS & Mapping"],
-    channel: "#open-data",
-    repo: "github.com/ctsj/civic-data",
-    lastSynced: "18m ago",
-  },
-  {
-    id: "PRJ-005",
-    name: "Community Food Hub Tracker",
-    desc: "Calendar and interactive schedule tracking meal programs, soup kitchens, and food banks across Uptown & South End.",
-    status: "Idea",
-    lead: "Elena Rostova",
-    neededSkills: ["Food Security & Food Bank Support", "Web Development", "Volunteer Coordination"],
-    channel: "#food-hub",
-    repo: "github.com/ctsj/food-hub",
-    lastSynced: "1h ago",
-  },
-];
+import { useState, useEffect } from "react";
+import { fetchProjectsFromSheet } from "@/services/projectService";
 
 export default function ProjectsHub() {
-  const [projects] = useState(INITIAL_PROJECTS);
+  const [projects, setProjects] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [isSyncing, setIsSyncing] = useState(false);
   const [filterStatus, setFilterStatus] = useState("All");
+  const [showConfigModal, setShowConfigModal] = useState(false);
+  const [customSheetUrl, setCustomSheetUrl] = useState(
+    localStorage.getItem("ctsj_projects_sheet_url") || ""
+  );
+  const [saveMessage, setSaveMessage] = useState("");
+
+  const loadProjects = async (url = null) => {
+    setIsSyncing(true);
+    const data = await fetchProjectsFromSheet(url);
+    if (data && data.length > 0) {
+      setProjects(data);
+    }
+    setIsSyncing(false);
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    loadProjects();
+  }, []);
+
+  const handleSaveSheetUrl = (e) => {
+    e.preventDefault();
+    const trimmed = customSheetUrl.trim();
+    if (trimmed) {
+      localStorage.setItem("ctsj_projects_sheet_url", trimmed);
+      setSaveMessage("✓ Google Sheet URL linked! Syncing live data...");
+      loadProjects(trimmed);
+    } else {
+      localStorage.removeItem("ctsj_projects_sheet_url");
+      setSaveMessage("✓ Reset to default bundled project sheets.");
+      loadProjects("/project_sheets/CTSJ_Active_Projects.csv");
+    }
+    setTimeout(() => {
+      setSaveMessage("");
+      setShowConfigModal(false);
+    }, 1200);
+  };
 
   const filtered = projects.filter(
-    (p) => filterStatus === "All" || p.status === filterStatus
+    (p) => filterStatus === "All" || p.status.toLowerCase() === filterStatus.toLowerCase()
   );
+
+  const activeCount = projects.filter((p) => p.status.toLowerCase() === "active").length;
+  const planningCount = projects.filter((p) => p.status.toLowerCase() === "planning").length;
+  const ideaCount = projects.filter((p) => p.status.toLowerCase() === "idea").length;
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
@@ -78,118 +64,300 @@ export default function ProjectsHub() {
             </h1>
           </div>
           <p className="text-xs text-[#86868B] mt-1">
-            Projects maintained by community leads &bull; Synced with Google Sheets & GitHub
+            Data pulled live from <code>project_sheets/CTSJ_Active_Projects.csv</code> &bull; Synced with Google Sheets
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Live Sync Status Pill */}
           <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl text-emerald-800 text-xs font-medium">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>Google Sheets Live Sync: <strong>Active</strong></span>
+            <span className={`w-2 h-2 rounded-full bg-emerald-500 ${isSyncing ? "animate-ping" : "animate-pulse"}`}></span>
+            <span>
+              Google Sheets Live Sync: <strong>{isSyncing ? "Syncing..." : "Active"}</strong>
+            </span>
           </div>
+
+          {/* Sync Now Button */}
           <button
-            onClick={() => alert("Google Sheets integration connected to CTSJ project roster.")}
-            className="px-4 py-2 bg-[#F2F2F7] hover:bg-[#E5E5EA] text-[#1D1D1F] text-xs font-semibold rounded-xl transition"
+            type="button"
+            onClick={() => loadProjects()}
+            disabled={isSyncing}
+            className="px-3 py-2 bg-white border border-[#E5E5EA] text-[#1D1D1F] hover:bg-[#F2F2F7] text-xs font-semibold rounded-xl transition shadow-2xs flex items-center gap-1.5"
+            title="Re-fetch latest rows from the project sheet"
           >
-            Open in Sheets ↗
+            <span>🔄</span>
+            <span>{isSyncing ? "Syncing..." : "Sync Sheet"}</span>
           </button>
+
+          {/* Configure Sheet Link */}
+          <button
+            type="button"
+            onClick={() => setShowConfigModal(true)}
+            className="px-3 py-2 bg-white border border-[#E5E5EA] text-[#1D1D1F] hover:bg-[#F2F2F7] text-xs font-semibold rounded-xl transition shadow-2xs flex items-center gap-1.5"
+          >
+            <span>⚙️</span>
+            <span>Configure Sheet</span>
+          </button>
+
+          {/* Download Template */}
+          <a
+            href="/project_sheets/TEMPLATE_CTSJ_Project_Sheet.csv"
+            download="TEMPLATE_CTSJ_Project_Sheet.csv"
+            className="px-3 py-2 bg-white border border-[#E5E5EA] text-[#0071E3] hover:bg-[#F2F7FF] text-xs font-semibold rounded-xl transition shadow-2xs flex items-center gap-1.5"
+            title="Download the official CTSJ project spreadsheet template"
+          >
+            <span>📥</span>
+            <span>Template CSV</span>
+          </a>
+
+          {/* Open in Sheets */}
+          <a
+            href={
+              customSheetUrl ||
+              "https://docs.google.com/spreadsheets/u/0/create"
+            }
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-2 bg-[#0071E3] hover:bg-[#0077ED] text-white text-xs font-semibold rounded-xl transition shadow-2xs flex items-center gap-1"
+          >
+            <span>Open in Sheets</span>
+            <span>↗</span>
+          </a>
         </div>
       </div>
 
-      {/* Filter Tabs */}
-      <div className="flex items-center justify-between">
+      {/* Filter Tabs & Counter */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          {["All", "Active", "Planning", "Idea"].map((st) => (
-            <button
-              key={st}
-              onClick={() => setFilterStatus(st)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition ${
-                filterStatus === st
-                  ? "bg-[#1D1D1F] text-white shadow-sm"
-                  : "bg-white text-[#86868B] border border-[#E5E5EA] hover:text-[#1D1D1F]"
-              }`}
-            >
-              {st} {st !== "All" && `(${projects.filter((p) => p.status === st).length})`}
-            </button>
-          ))}
+          <button
+            onClick={() => setFilterStatus("All")}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition ${
+              filterStatus === "All"
+                ? "bg-[#1D1D1F] text-white shadow-xs"
+                : "bg-white text-[#86868B] border border-[#E5E5EA] hover:text-[#1D1D1F]"
+            }`}
+          >
+            All ({projects.length})
+          </button>
+          <button
+            onClick={() => setFilterStatus("Active")}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition ${
+              filterStatus.toLowerCase() === "active"
+                ? "bg-[#1D1D1F] text-white shadow-xs"
+                : "bg-white text-[#86868B] border border-[#E5E5EA] hover:text-[#1D1D1F]"
+            }`}
+          >
+            Active ({activeCount})
+          </button>
+          <button
+            onClick={() => setFilterStatus("Planning")}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition ${
+              filterStatus.toLowerCase() === "planning"
+                ? "bg-[#1D1D1F] text-white shadow-xs"
+                : "bg-white text-[#86868B] border border-[#E5E5EA] hover:text-[#1D1D1F]"
+            }`}
+          >
+            Planning ({planningCount})
+          </button>
+          <button
+            onClick={() => setFilterStatus("Idea")}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition ${
+              filterStatus.toLowerCase() === "idea"
+                ? "bg-[#1D1D1F] text-white shadow-xs"
+                : "bg-white text-[#86868B] border border-[#E5E5EA] hover:text-[#1D1D1F]"
+            }`}
+          >
+            Idea ({ideaCount})
+          </button>
         </div>
-        <span className="text-xs text-[#86868B]">
-          Showing {filtered.length} initiatives
+        <span className="text-xs text-[#86868B] font-medium">
+          Showing {filtered.length} of {projects.length} initiatives
         </span>
       </div>
 
       {/* Projects Table */}
       <div className="bg-white border border-[#E5E5EA] rounded-3xl overflow-hidden shadow-sm">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-[#FBFBFD] border-b border-[#E5E5EA] text-[#86868B] uppercase font-semibold text-[11px] tracking-wider">
-              <tr>
-                <th className="py-3 px-4">Project ID</th>
-                <th className="py-3 px-4">Initiative Name & Purpose</th>
-                <th className="py-3 px-4">Status</th>
-                <th className="py-3 px-4">Lead</th>
-                <th className="py-3 px-4">Needed Skills</th>
-                <th className="py-3 px-4">Channel / Repo</th>
-                <th className="py-3 px-4 text-right">Sync Status</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#F2F2F7]">
-              {filtered.map((proj) => (
-                <tr key={proj.id} className="hover:bg-[#F9F9FB] transition">
-                  <td className="py-3.5 px-4 font-mono font-bold text-xs text-[#0071E3]">
-                    {proj.id}
-                  </td>
-                  <td className="py-3.5 px-4 max-w-xs">
-                    <div className="font-semibold text-sm text-[#1D1D1F]">
-                      {proj.name}
-                    </div>
-                    <div className="text-xs text-[#86868B] mt-0.5 leading-relaxed">
-                      {proj.desc}
-                    </div>
-                  </td>
-                  <td className="py-3.5 px-4">
-                    <span
-                      className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
-                        proj.status === "Active"
-                          ? "bg-emerald-100 text-emerald-800"
-                          : proj.status === "Planning"
-                          ? "bg-amber-100 text-amber-800"
-                          : "bg-blue-100 text-blue-800"
-                      }`}
-                    >
-                      {proj.status}
-                    </span>
-                  </td>
-                  <td className="py-3.5 px-4 font-medium text-[#1D1D1F]">
-                    {proj.lead}
-                  </td>
-                  <td className="py-3.5 px-4">
-                    <div className="flex flex-wrap gap-1 max-w-xs">
-                      {proj.neededSkills.map((sk) => (
-                        <span
-                          key={sk}
-                          className="px-2 py-0.5 bg-[#F2F2F7] text-[#1D1D1F] rounded-md text-[10px] font-medium"
-                        >
-                          {sk}
-                        </span>
-                      ))}
-                    </div>
-                  </td>
-                  <td className="py-3.5 px-4 text-xs font-mono text-[#86868B]">
-                    <div className="text-[#0071E3] font-medium">{proj.channel}</div>
-                    <div className="text-[10px]">{proj.repo}</div>
-                  </td>
-                  <td className="py-3.5 px-4 text-right">
-                    <span className="font-mono text-emerald-600 text-[11px] font-medium">
-                      ✓ {proj.lastSynced}
-                    </span>
-                  </td>
+        {loading ? (
+          <div className="py-16 text-center text-sm text-[#86868B]">
+            Loading projects from sheet...
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className="py-16 text-center text-sm text-[#86868B]">
+            No projects found matching the current filter.
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-[#FBFBFD] border-b border-[#E5E5EA] text-[#86868B] uppercase font-semibold text-[11px] tracking-wider">
+                <tr>
+                  <th className="py-3 px-4 min-w-[100px]">Project ID</th>
+                  <th className="py-3 px-4 min-w-[280px]">Initiative Name & Purpose</th>
+                  <th className="py-3 px-4 min-w-[90px]">Status</th>
+                  <th className="py-3 px-4 min-w-[140px]">Lead</th>
+                  <th className="py-3 px-4 min-w-[240px]">Needed Skills</th>
+                  <th className="py-3 px-4 min-w-[180px]">Channel / Repo</th>
+                  <th className="py-3 px-4 min-w-[120px] text-right">Sync Status</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-[#F2F2F7]">
+                {filtered.map((proj) => {
+                  const statusNormalized = (proj.status || "").toLowerCase();
+                  return (
+                    <tr key={proj.id} className="hover:bg-[#F9F9FB] transition">
+                      <td className="py-3.5 px-4 font-mono font-bold text-xs text-[#0071E3]">
+                        {proj.id}
+                      </td>
+                      <td className="py-3.5 px-4 max-w-sm">
+                        <div className="font-semibold text-sm text-[#1D1D1F]">
+                          {proj.name}
+                        </div>
+                        {proj.desc && (
+                          <div className="text-xs text-[#86868B] mt-0.5 leading-relaxed">
+                            {proj.desc}
+                          </div>
+                        )}
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <span
+                          className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
+                            statusNormalized === "active"
+                              ? "bg-emerald-100 text-emerald-800"
+                              : statusNormalized === "planning"
+                              ? "bg-amber-100 text-amber-800"
+                              : "bg-blue-100 text-blue-800"
+                          }`}
+                        >
+                          {proj.status}
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <div className="font-medium text-[#1D1D1F]">{proj.lead}</div>
+                        {proj.leadEmail && (
+                          <div className="text-[11px] text-[#86868B] font-mono">
+                            {proj.leadEmail}
+                          </div>
+                        )}
+                      </td>
+                      <td className="py-3.5 px-4">
+                        <div className="flex flex-wrap gap-1 max-w-xs">
+                          {(proj.neededSkills || []).map((sk) => (
+                            <span
+                              key={sk}
+                              className="px-2 py-0.5 bg-[#EBF3FF] text-[#0071E3] rounded-md text-[10px] font-medium"
+                            >
+                              {sk}
+                            </span>
+                          ))}
+                        </div>
+                      </td>
+                      <td className="py-3.5 px-4 text-xs font-mono text-[#86868B]">
+                        {proj.channel && (
+                          <div className="text-[#0071E3] font-medium">{proj.channel}</div>
+                        )}
+                        {proj.repo && (
+                          <a
+                            href={
+                              proj.repo.startsWith("http")
+                                ? proj.repo
+                                : `https://${proj.repo}`
+                            }
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[11px] text-[#86868B] hover:text-[#0071E3] hover:underline block truncate max-w-[200px]"
+                          >
+                            {proj.repo.replace(/^https?:\/\//, "")}
+                          </a>
+                        )}
+                      </td>
+                      <td className="py-3.5 px-4 text-right">
+                        <span className="font-mono text-emerald-600 text-[11px] font-medium">
+                          ✓ {proj.lastSynced}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
+
+      {/* Sheet Configuration Modal */}
+      {showConfigModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-fadeIn">
+          <div className="bg-white border border-[#E5E5EA] rounded-3xl p-6 max-w-lg w-full shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-base font-bold text-[#1D1D1F] flex items-center gap-2">
+                <span>📊</span> Link Google Sheet to Projects Hub
+              </h2>
+              <button
+                type="button"
+                onClick={() => setShowConfigModal(false)}
+                className="text-[#86868B] hover:text-[#1D1D1F] text-sm"
+              >
+                ✕
+              </button>
+            </div>
+
+            <p className="text-xs text-[#86868B] leading-relaxed">
+              You can connect a live Google Sheet to this table without API keys.
+              In Google Sheets, click <strong>File &rarr; Share &rarr; Publish to web</strong>, choose <strong>Comma-separated values (.csv)</strong>, and paste the URL below.
+            </p>
+
+            <form onSubmit={handleSaveSheetUrl} className="space-y-3">
+              <div>
+                <label className="block text-xs font-semibold text-[#1D1D1F] mb-1">
+                  Google Sheet Published CSV URL:
+                </label>
+                <input
+                  type="url"
+                  value={customSheetUrl}
+                  onChange={(e) => setCustomSheetUrl(e.target.value)}
+                  placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv"
+                  className="w-full px-3 py-2 text-xs border border-[#E5E5EA] rounded-xl focus:outline-none focus:border-[#0071E3] font-mono text-[#1D1D1F]"
+                />
+              </div>
+
+              {saveMessage && (
+                <div className="text-xs text-emerald-600 font-semibold">
+                  {saveMessage}
+                </div>
+              )}
+
+              <div className="flex items-center justify-between pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCustomSheetUrl("");
+                    localStorage.removeItem("ctsj_projects_sheet_url");
+                    loadProjects("/project_sheets/CTSJ_Active_Projects.csv");
+                    setShowConfigModal(false);
+                  }}
+                  className="text-xs text-[#86868B] hover:text-[#1D1D1F] underline"
+                >
+                  Reset to Default Sheet
+                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowConfigModal(false)}
+                    className="px-3 py-1.5 text-xs text-[#86868B] hover:text-[#1D1D1F]"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="px-4 py-1.5 bg-[#0071E3] text-white text-xs font-semibold rounded-xl hover:bg-[#0077ED]"
+                  >
+                    Save & Sync
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
