@@ -138,10 +138,13 @@ export default function VolunteerDatabase() {
       "Last Name",
       "Email Address",
       "Phone",
-      "City",
       "Role",
+      "City",
       "Skills",
-      "CASL Consent",
+      "Availability Days",
+      "Availability Slots",
+      "Availability Hours",
+      "CASL Consent Status",
       "Consent Date",
     ];
 
@@ -150,9 +153,14 @@ export default function VolunteerDatabase() {
       `"${v.lastName || ""}"`,
       `"${v.email || ""}"`,
       `"${v.tel || ""}"`,
-      `"${v.city || ""}"`,
-      `"${v.role || ""}"`,
+      `"${v.role || "Volunteer"}"`,
+      `"${v.city || "Saint John, NB"}"`,
       `"${(v.skills || []).join(", ")}"`,
+      `"${(v.availability?.days || []).join(", ") || "Flexible"}"`,
+      `"${Object.entries(v.availability?.slots || {})
+        .map(([day, slots]) => `${day}: ${slots.join("/")}`)
+        .join("; ") || "All times"}"`,
+      `"${v.availability?.hoursPerWeek || "1-3 hrs"}"`,
       v.consent?.caslEmailOptIn ? '"Express Opt-In"' : '"Implicit / Pending"',
       `"${v.consent?.consentTimestamp || new Date().toISOString()}"`,
     ]);
@@ -322,7 +330,8 @@ export default function VolunteerDatabase() {
                       <span>Select All</span>
                     </label>
                   </th>
-                  <th className="py-3 px-4">City / Role</th>
+                  <th className="py-3 px-4">Role</th>
+                  <th className="py-3 px-4">City</th>
                   <th className="py-3 px-4">Skills (Tags)</th>
                   <th className="py-3 px-4">Availability</th>
                   <th className="py-3 px-4">CASL Status</th>
@@ -369,12 +378,12 @@ export default function VolunteerDatabase() {
                         </label>
                       </td>
                       <td className="py-3.5 px-4 text-[#1D1D1F]">
-                        <div className="font-medium">
-                          {v.city || "Saint John, NB"}
-                        </div>
-                        <span className="inline-block mt-0.5 px-2 py-0.5 bg-[#F2F2F7] text-[#1D1D1F] rounded-md text-[10px] font-medium">
+                        <span className="inline-block px-2.5 py-1 bg-[#F2F2F7] text-[#1D1D1F] rounded-lg text-xs font-semibold">
                           {v.role || "Volunteer"}
                         </span>
+                      </td>
+                      <td className="py-3.5 px-4 text-[#1D1D1F] font-medium">
+                        {v.city || "Saint John, NB"}
                       </td>
                       <td className="py-3.5 px-4">
                         <div className="flex flex-wrap gap-1 max-w-sm">
@@ -389,12 +398,22 @@ export default function VolunteerDatabase() {
                         </div>
                       </td>
                       <td className="py-3.5 px-4 text-[#48484A]">
-                        <div className="font-medium">
-                          {(v.availability?.days || []).join(", ") ||
-                            "Flexible"}
+                        <div className="font-semibold text-xs text-[#1D1D1F]">
+                          {(v.availability?.days || []).join(", ") || "Flexible"}
                         </div>
-                        <div className="text-[11px] text-[#86868B]">
-                          {v.availability?.hoursPerWeek || "1-3 hrs/wk"}
+                        {v.availability?.slots &&
+                          Object.keys(v.availability.slots).length > 0 && (
+                            <div className="text-[11px] text-[#0071E3] mt-0.5">
+                              {Object.entries(v.availability.slots)
+                                .map(
+                                  ([day, slots]) =>
+                                    `${day}: ${(slots || []).join("/")}`
+                                )
+                                .join(" • ")}
+                            </div>
+                          )}
+                        <div className="text-[11px] text-[#86868B] mt-0.5">
+                          ⏱ {v.availability?.hoursPerWeek || "1-3 hrs/wk"}
                         </div>
                       </td>
                       <td className="py-3.5 px-4">
