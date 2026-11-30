@@ -2,6 +2,10 @@
 
 This directory and its associated Google Drive folder store all **project sheets** and **templates** for Civic Tech Saint John (CTSJ) initiatives.
 
+* **Google Drive Folder:** [https://drive.google.com/drive/folders/1Owln_JBeMXcozzwcN3oOHuFZSjesflU3](https://drive.google.com/drive/folders/1Owln_JBeMXcozzwcN3oOHuFZSjesflU3)
+* **Folder ID:** `1Owln_JBeMXcozzwcN3oOHuFZSjesflU3`
+* **Owner:** `sellamiam@gmail.com`
+
 ---
 
 ## 🔒 Security & Ownership (Single Owner: `sellamiam@gmail.com`)

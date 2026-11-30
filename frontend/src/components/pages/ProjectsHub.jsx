@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
 import { fetchProjectsFromSheet } from "@/services/projectService";
 
+const GOOGLE_DRIVE_FOLDER_URL =
+  "https://drive.google.com/drive/folders/1Owln_JBeMXcozzwcN3oOHuFZSjesflU3";
+
 export default function ProjectsHub() {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -64,12 +67,34 @@ export default function ProjectsHub() {
               Community Projects & Sync Hub
             </h1>
           </div>
-          <p className="text-xs text-[#86868B] mt-1">
-            Data pulled live from <code>project_sheets/CTSJ_Active_Projects.csv</code> &bull; Synced with Google Sheets
+          <p className="text-xs text-[#86868B] mt-1 flex flex-wrap items-center gap-1.5">
+            <span>Data pulled from <code>project_sheets/CTSJ_Active_Projects.csv</code></span>
+            <span>&bull;</span>
+            <a
+              href={GOOGLE_DRIVE_FOLDER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#0071E3] hover:underline inline-flex items-center gap-0.5 font-medium"
+            >
+              <span>Google Drive Folder</span>
+              <span className="text-[10px]">↗</span>
+            </a>
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {/* Google Drive Folder Link */}
+          <a
+            href={GOOGLE_DRIVE_FOLDER_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3.5 py-2 bg-white border border-[#E5E5EA] text-[#1D1D1F] hover:bg-[#F2F2F7] text-xs font-semibold rounded-xl transition shadow-2xs flex items-center gap-1.5"
+            title="Open the CTSJ Google Drive Project Folder"
+          >
+            <span>📁</span>
+            <span>Drive Folder</span>
+            <span className="text-[10px]">↗</span>
+          </a>
           {/* Live Sync Status Pill */}
           <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl text-emerald-800 text-xs font-medium">
             <span className={`w-2 h-2 rounded-full bg-emerald-500 ${isSyncing ? "animate-ping" : "animate-pulse"}`}></span>
@@ -327,9 +352,24 @@ export default function ProjectsHub() {
               </button>
             </div>
 
+            <div className="bg-[#F2F7FF] border border-[#D0E2FF] rounded-2xl p-3.5 flex items-center justify-between text-xs">
+              <div>
+                <p className="font-semibold text-[#0071E3]">Google Drive Project Folder</p>
+                <p className="text-[#52525B] text-[11px] mt-0.5">Where all CTSJ initiative sheets are centrally stored.</p>
+              </div>
+              <a
+                href={GOOGLE_DRIVE_FOLDER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 bg-[#0071E3] hover:bg-[#0077ED] text-white rounded-xl font-medium shrink-0 flex items-center gap-1 shadow-2xs"
+              >
+                <span>Open Folder</span>
+                <span>↗</span>
+              </a>
+            </div>
+
             <p className="text-xs text-[#86868B] leading-relaxed">
-              You can connect a live Google Sheet to this table without API keys.
-              In Google Sheets, click <strong>File &rarr; Share &rarr; Publish to web</strong>, choose <strong>Comma-separated values (.csv)</strong>, and paste the URL below.
+              To connect a live Google Sheet: in Google Sheets, click <strong>File &rarr; Share &rarr; Publish to web</strong>, select <strong>Comma-separated values (.csv)</strong>, and paste the URL below.
             </p>
 
             <form onSubmit={handleSaveSheetUrl} className="space-y-3">
