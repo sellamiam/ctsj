@@ -1,0 +1,2257 @@
+{
+  "management_consulting": {
+    "label": "Management Consulting",
+    "category": "Management",
+    "synonyms": [
+      "consulting",
+      "consultant",
+      "management consultant",
+      "strategy consultant",
+      "business consultant",
+      "advisory"
+    ]
+  },
+  "strategic_planning": {
+    "label": "Strategic Planning",
+    "category": "Management",
+    "synonyms": [
+      "strategic planning",
+      "corporate strategy",
+      "business development",
+      "strategic advisor",
+      "strategic execution"
+    ]
+  },
+  "project_management": {
+    "label": "Project Management",
+    "category": "Management",
+    "synonyms": [
+      "project management",
+      "project manager",
+      "pm",
+      "pmp",
+      "project lead",
+      "project coordinator",
+      "scrum master"
+    ]
+  },
+  "product_management": {
+    "label": "Product Management",
+    "category": "Management",
+    "synonyms": [
+      "product management",
+      "product manager",
+      "product owner",
+      "cpo",
+      "product strategy"
+    ]
+  },
+  "agile_and_scrum": {
+    "label": "Agile & Scrum",
+    "category": "Management",
+    "synonyms": [
+      "agile",
+      "scrum",
+      "kanban",
+      "sprint planning",
+      "backlog grooming",
+      "user stories"
+    ]
+  },
+  "business_analysis": {
+    "label": "Business Analysis",
+    "category": "Management",
+    "synonyms": [
+      "business analysis",
+      "business analyst",
+      "ba",
+      "requirements gathering",
+      "gap analysis",
+      "functional specs"
+    ]
+  },
+  "operations_management": {
+    "label": "Operations Management",
+    "category": "Management",
+    "synonyms": [
+      "operations management",
+      "operations manager",
+      "coo",
+      "process improvement",
+      "operational excellence"
+    ]
+  },
+  "change_management": {
+    "label": "Change Management",
+    "category": "Management",
+    "synonyms": [
+      "change management",
+      "prosci",
+      "organizational transformation",
+      "adoption"
+    ]
+  },
+  "risk_management": {
+    "label": "Risk Management",
+    "category": "Management",
+    "synonyms": [
+      "risk management",
+      "risk analysis",
+      "compliance risk",
+      "audit"
+    ]
+  },
+  "executive_leadership": {
+    "label": "Executive Leadership",
+    "category": "Management",
+    "synonyms": [
+      "ceo",
+      "executive director",
+      "director",
+      "general manager",
+      "board governance",
+      "leadership",
+      "executive"
+    ]
+  },
+  "supply_chain_management": {
+    "label": "Supply Chain Management",
+    "category": "Management",
+    "synonyms": [
+      "supply chain",
+      "logistics management",
+      "procurement",
+      "sourcing",
+      "vendor management"
+    ]
+  },
+  "human_resources_management": {
+    "label": "Human Resources Management",
+    "category": "Management",
+    "synonyms": [
+      "hr manager",
+      "human resources",
+      "talent management",
+      "people operations",
+      "employee relations"
+    ]
+  },
+  "accounting": {
+    "label": "Accounting",
+    "category": "Finance",
+    "synonyms": [
+      "accounting",
+      "accountant",
+      "cpa",
+      "financial accounting",
+      "general ledger",
+      "reconciliation"
+    ]
+  },
+  "bookkeeping": {
+    "label": "Bookkeeping",
+    "category": "Finance",
+    "synonyms": [
+      "bookkeeping",
+      "bookkeeper",
+      "quickbooks",
+      "xero",
+      "accounts payable",
+      "accounts receivable",
+      "invoicing"
+    ]
+  },
+  "financial_analysis": {
+    "label": "Financial Analysis",
+    "category": "Finance",
+    "synonyms": [
+      "financial analysis",
+      "financial analyst",
+      "financial modeling",
+      "forecasting",
+      "budget analysis"
+    ]
+  },
+  "finance_and_wealth_management": {
+    "label": "Finance & Wealth Management",
+    "category": "Finance",
+    "synonyms": [
+      "finance",
+      "financial advisor",
+      "financial planning",
+      "wealth management",
+      "investments",
+      "portfolio management"
+    ]
+  },
+  "auditing_and_assurance": {
+    "label": "Auditing & Assurance",
+    "category": "Finance",
+    "synonyms": [
+      "auditing",
+      "auditor",
+      "internal audit",
+      "financial audit",
+      "compliance audit"
+    ]
+  },
+  "tax_preparation_and_consulting": {
+    "label": "Tax Preparation & Consulting",
+    "category": "Finance",
+    "synonyms": [
+      "tax preparation",
+      "tax accountant",
+      "income tax",
+      "corporate tax",
+      "cra",
+      "tax returns"
+    ]
+  },
+  "payroll_administration": {
+    "label": "Payroll Administration",
+    "category": "Finance",
+    "synonyms": [
+      "payroll",
+      "payroll specialist",
+      "payroll coordinator",
+      "adp",
+      "payroll deductions"
+    ]
+  },
+  "banking_and_lending": {
+    "label": "Banking & Lending",
+    "category": "Finance",
+    "synonyms": [
+      "banking",
+      "bank teller",
+      "loan officer",
+      "credit analyst",
+      "mortgage underwriting",
+      "commercial banking"
+    ]
+  },
+  "actuarial_science": {
+    "label": "Actuarial Science",
+    "category": "Finance",
+    "synonyms": [
+      "actuary",
+      "actuarial",
+      "risk modeling",
+      "insurance pricing"
+    ]
+  },
+  "billing_and_collections": {
+    "label": "Billing & Collections",
+    "category": "Finance",
+    "synonyms": [
+      "billing specialist",
+      "collections",
+      "invoicing clerk",
+      "payment processing"
+    ]
+  },
+  "hairdressing_and_hairstyling": {
+    "label": "Hairdressing & Hairstyling",
+    "category": "Personal Care",
+    "synonyms": [
+      "hairdresser",
+      "hairstylist",
+      "hair styling",
+      "hair cutting",
+      "hair coloring",
+      "salon stylist"
+    ]
+  },
+  "barbering": {
+    "label": "Barbering",
+    "category": "Personal Care",
+    "synonyms": [
+      "barber",
+      "barbering",
+      "shaving",
+      "beard grooming",
+      "fade haircut"
+    ]
+  },
+  "cosmetology_and_esthetics": {
+    "label": "Cosmetology & Esthetics",
+    "category": "Personal Care",
+    "synonyms": [
+      "cosmetologist",
+      "esthetician",
+      "esthetics",
+      "facials",
+      "skincare",
+      "beauty salon"
+    ]
+  },
+  "nail_technician": {
+    "label": "Nail Technician",
+    "category": "Personal Care",
+    "synonyms": [
+      "nail tech",
+      "nail technician",
+      "manicure",
+      "pedicure",
+      "gel nails",
+      "acrylic nails"
+    ]
+  },
+  "massage_therapy": {
+    "label": "Massage Therapy",
+    "category": "Personal Care",
+    "synonyms": [
+      "massage therapist",
+      "rmt",
+      "registered massage therapist",
+      "deep tissue",
+      "relaxation massage",
+      "bodywork"
+    ]
+  },
+  "makeup_artistry": {
+    "label": "Makeup Artistry",
+    "category": "Personal Care",
+    "synonyms": [
+      "makeup artist",
+      "mua",
+      "cosmetics",
+      "bridal makeup",
+      "stage makeup"
+    ]
+  },
+  "personal_care_and_caregiving": {
+    "label": "Personal Care & Caregiving",
+    "category": "Personal Care",
+    "synonyms": [
+      "caregiver",
+      "personal care",
+      "home care",
+      "elder care",
+      "psw",
+      "personal support worker",
+      "respite care"
+    ]
+  },
+  "pet_grooming_and_animal_care": {
+    "label": "Pet Grooming & Animal Care",
+    "category": "Personal Care",
+    "synonyms": [
+      "pet groomer",
+      "dog grooming",
+      "animal care",
+      "vet assistant",
+      "dog walking",
+      "pet sitting"
+    ]
+  },
+  "funeral_services_and_mortuary": {
+    "label": "Funeral Services & Mortuary",
+    "category": "Personal Care",
+    "synonyms": [
+      "funeral director",
+      "embalmer",
+      "mortician",
+      "bereavement care"
+    ]
+  },
+  "coding_and_programming": {
+    "label": "Coding & Programming",
+    "category": "Software",
+    "synonyms": [
+      "coding",
+      "computer programming",
+      "coder",
+      "programmer",
+      "software development"
+    ]
+  },
+  "software_engineering": {
+    "label": "Software Engineering",
+    "category": "Software",
+    "synonyms": [
+      "software engineer",
+      "software engineering",
+      "swe",
+      "software developer",
+      "full stack engineer"
+    ]
+  },
+  "web_development": {
+    "label": "Web Development",
+    "category": "Software",
+    "synonyms": [
+      "web developer",
+      "web development",
+      "website design",
+      "web design",
+      "frontend dev",
+      "backend dev"
+    ]
+  },
+  "frontend_development": {
+    "label": "Frontend Development",
+    "category": "Software",
+    "synonyms": [
+      "frontend",
+      "front-end",
+      "react",
+      "vue",
+      "angular",
+      "html",
+      "css",
+      "javascript",
+      "tailwind"
+    ]
+  },
+  "backend_development": {
+    "label": "Backend Development",
+    "category": "Software",
+    "synonyms": [
+      "backend",
+      "back-end",
+      "node.js",
+      "python",
+      "django",
+      "fastapi",
+      "express",
+      "apis",
+      "rest api"
+    ]
+  },
+  "mobile_app_development": {
+    "label": "Mobile App Development",
+    "category": "Software",
+    "synonyms": [
+      "mobile developer",
+      "ios developer",
+      "android developer",
+      "react native",
+      "flutter",
+      "swift",
+      "kotlin"
+    ]
+  },
+  "cloud_and_devops_engineering": {
+    "label": "Cloud & DevOps Engineering",
+    "category": "Software",
+    "synonyms": [
+      "devops",
+      "cloud engineer",
+      "aws",
+      "gcp",
+      "azure",
+      "docker",
+      "kubernetes",
+      "ci/cd",
+      "terraform"
+    ]
+  },
+  "system_and_network_administration": {
+    "label": "System & Network Administration",
+    "category": "Software",
+    "synonyms": [
+      "sysadmin",
+      "system administrator",
+      "network administrator",
+      "linux",
+      "windows server",
+      "active directory",
+      "dns"
+    ]
+  },
+  "cybersecurity_and_infosec": {
+    "label": "Cybersecurity & InfoSec",
+    "category": "Software",
+    "synonyms": [
+      "cybersecurity",
+      "security analyst",
+      "infosec",
+      "ethical hacking",
+      "pen testing",
+      "firewalls",
+      "soc"
+    ]
+  },
+  "database_administration": {
+    "label": "Database Administration (DBA)",
+    "category": "Software",
+    "synonyms": [
+      "dba",
+      "database administrator",
+      "sql",
+      "postgresql",
+      "mysql",
+      "mongodb",
+      "database tuning"
+    ]
+  },
+  "it_support_and_help_desk": {
+    "label": "IT Support & Help Desk",
+    "category": "Software",
+    "synonyms": [
+      "it support",
+      "help desk",
+      "desktop support",
+      "technical support",
+      "hardware troubleshooting"
+    ]
+  },
+  "quality_assurance_and_testing": {
+    "label": "Quality Assurance (QA) & Testing",
+    "category": "Software",
+    "synonyms": [
+      "qa",
+      "quality assurance",
+      "qa engineer",
+      "software tester",
+      "automation testing",
+      "cypress",
+      "selenium"
+    ]
+  },
+  "game_development": {
+    "label": "Game Development",
+    "category": "Software",
+    "synonyms": [
+      "game dev",
+      "game developer",
+      "unity",
+      "unreal engine",
+      "game design",
+      "c#"
+    ]
+  },
+  "data_engineering": {
+    "label": "Data Engineering",
+    "category": "Software",
+    "synonyms": [
+      "data engineer",
+      "data engineering",
+      "etl",
+      "data pipelines",
+      "airflow",
+      "snowflake",
+      "bigquery",
+      "spark"
+    ]
+  },
+  "data_analysis": {
+    "label": "Data Analysis",
+    "category": "Data Science",
+    "synonyms": [
+      "data analysis",
+      "data analyst",
+      "analytics",
+      "data insights",
+      "bi analyst"
+    ]
+  },
+  "data_science": {
+    "label": "Data Science",
+    "category": "Data Science",
+    "synonyms": [
+      "data scientist",
+      "data science",
+      "statistical modeling",
+      "predictive analytics",
+      "jupyter",
+      "pandas"
+    ]
+  },
+  "artificial_intelligence_and_machine_learning": {
+    "label": "Artificial Intelligence (AI) & Machine Learning",
+    "category": "Data Science",
+    "synonyms": [
+      "ai",
+      "machine learning",
+      "ml",
+      "deep learning",
+      "neural networks",
+      "tensorflow",
+      "pytorch"
+    ]
+  },
+  "generative_ai_and_llms": {
+    "label": "Generative AI & LLMs",
+    "category": "Data Science",
+    "synonyms": [
+      "generative ai",
+      "llm",
+      "large language models",
+      "prompt engineering",
+      "chatgpt",
+      "openai",
+      "claude",
+      "langchain",
+      "rag"
+    ]
+  },
+  "natural_language_processing": {
+    "label": "Natural Language Processing (NLP)",
+    "category": "Data Science",
+    "synonyms": [
+      "nlp",
+      "text mining",
+      "sentiment analysis",
+      "spacy",
+      "nltk",
+      "language models"
+    ]
+  },
+  "computer_vision": {
+    "label": "Computer Vision",
+    "category": "Data Science",
+    "synonyms": [
+      "computer vision",
+      "opencv",
+      "image recognition",
+      "object detection",
+      "yolo"
+    ]
+  },
+  "business_intelligence_and_dashboards": {
+    "label": "Business Intelligence (BI) & Dashboards",
+    "category": "Data Science",
+    "synonyms": [
+      "business intelligence",
+      "power bi",
+      "tableau",
+      "looker",
+      "dashboard reporting",
+      "kpis"
+    ]
+  },
+  "advanced_excel_and_spreadsheets": {
+    "label": "Advanced Excel & Spreadsheets",
+    "category": "Data Science",
+    "synonyms": [
+      "excel",
+      "google sheets",
+      "vlookup",
+      "pivot tables",
+      "spreadsheet modeling",
+      "macros"
+    ]
+  },
+  "gis_and_spatial_analysis": {
+    "label": "GIS & Spatial Analysis",
+    "category": "Data Science",
+    "synonyms": [
+      "gis",
+      "qgis",
+      "arcgis",
+      "mapping",
+      "geospatial",
+      "spatial data",
+      "cartography",
+      "map design"
+    ]
+  },
+  "carpentry_and_woodworking": {
+    "label": "Carpentry & Woodworking",
+    "category": "Skilled Trades",
+    "synonyms": [
+      "carpenter",
+      "carpentry",
+      "woodworking",
+      "framing",
+      "cabinetry",
+      "finish carpentry"
+    ]
+  },
+  "electrical_and_wiring": {
+    "label": "Electrical & Wiring",
+    "category": "Skilled Trades",
+    "synonyms": [
+      "electrician",
+      "electrical",
+      "wiring",
+      "circuits",
+      "electrical installation",
+      "panel upgrade"
+    ]
+  },
+  "plumbing_and_pipefitting": {
+    "label": "Plumbing & Pipefitting",
+    "category": "Skilled Trades",
+    "synonyms": [
+      "plumber",
+      "plumbing",
+      "pipefitting",
+      "piping",
+      "drainage",
+      "water heaters"
+    ]
+  },
+  "hvac_and_refrigeration": {
+    "label": "HVAC & Refrigeration",
+    "category": "Skilled Trades",
+    "synonyms": [
+      "hvac",
+      "heating",
+      "ventilation",
+      "air conditioning",
+      "refrigeration",
+      "furnace repair",
+      "heat pumps"
+    ]
+  },
+  "welding_and_metal_fabrication": {
+    "label": "Welding & Metal Fabrication",
+    "category": "Skilled Trades",
+    "synonyms": [
+      "welder",
+      "welding",
+      "metal fabrication",
+      "mig welding",
+      "tig welding",
+      "stick welding"
+    ]
+  },
+  "automotive_mechanics_and_repair": {
+    "label": "Automotive Mechanics & Repair",
+    "category": "Skilled Trades",
+    "synonyms": [
+      "auto mechanic",
+      "automotive technician",
+      "car repair",
+      "brake service",
+      "engine diagnostics"
+    ]
+  },
+  "heavy_equipment_operation": {
+    "label": "Heavy Equipment Operation",
+    "category": "Skilled Trades",
+    "synonyms": [
+      "heavy equipment",
+      "excavator",
+      "bulldozer",
+      "crane operator",
+      "backhoe",
+      "loader"
+    ]
+  },
+  "construction_management_and_general_labor": {
+    "label": "Construction Management & General Labor",
+    "category": "Skilled Trades",
+    "synonyms": [
+      "construction",
+      "construction manager",
+      "contractor",
+      "site supervisor",
+      "general laborer"
+    ]
+  },
+  "roofing": {
+    "label": "Roofing",
+    "category": "Skilled Trades",
+    "synonyms": [
+      "roofer",
+      "roofing",
+      "shingles",
+      "roof repair",
+      "gutters"
+    ]
+  },
+  "painting_and_decorating": {
+    "label": "Painting & Decorating",
+    "category": "Skilled Trades",
+    "synonyms": [
+      "painter",
+      "painting",
+      "drywall",
+      "interior painting",
+      "exterior painting",
+      "plastering"
+    ]
+  },
+  "masonry_and_bricklaying": {
+    "label": "Masonry & Bricklaying",
+    "category": "Skilled Trades",
+    "synonyms": [
+      "mason",
+      "masonry",
+      "bricklayer",
+      "concrete",
+      "stone work",
+      "paving"
+    ]
+  },
+  "machinist_and_cnc_operation": {
+    "label": "Machinist & CNC Operation",
+    "category": "Skilled Trades",
+    "synonyms": [
+      "machinist",
+      "cnc operator",
+      "lathe",
+      "milling",
+      "tool and die",
+      "metal turning"
+    ]
+  },
+  "landscaping_and_groundskeeping": {
+    "label": "Landscaping & Groundskeeping",
+    "category": "Skilled Trades",
+    "synonyms": [
+      "landscaping",
+      "landscaper",
+      "lawn care",
+      "gardening",
+      "groundskeeping",
+      "hardscaping",
+      "tree care"
+    ]
+  },
+  "locksmithing": {
+    "label": "Locksmithing",
+    "category": "Skilled Trades",
+    "synonyms": [
+      "locksmith",
+      "key cutting",
+      "locks",
+      "security hardware"
+    ]
+  },
+  "nursing": {
+    "label": "Nursing (RN / LPN)",
+    "category": "Healthcare",
+    "synonyms": [
+      "nursing",
+      "nurse",
+      "registered nurse",
+      "rn",
+      "lpn",
+      "licensed practical nurse",
+      "patient care",
+      "triage"
+    ]
+  },
+  "medicine_and_physician_care": {
+    "label": "Medicine & Physician Care",
+    "category": "Healthcare",
+    "synonyms": [
+      "physician",
+      "doctor",
+      "medical doctor",
+      "md",
+      "general practitioner",
+      "family doctor",
+      "specialist"
+    ]
+  },
+  "pharmacy_and_pharmaceutical_care": {
+    "label": "Pharmacy & Pharmaceutical Care",
+    "category": "Healthcare",
+    "synonyms": [
+      "pharmacist",
+      "pharmacy",
+      "pharmacy technician",
+      "prescription dispensing",
+      "pharmacology"
+    ]
+  },
+  "dental_care_and_hygiene": {
+    "label": "Dental Care & Hygiene",
+    "category": "Healthcare",
+    "synonyms": [
+      "dentist",
+      "dental hygienist",
+      "dental hygiene",
+      "dental assistant",
+      "teeth cleaning",
+      "orthodontics"
+    ]
+  },
+  "mental_health_counseling_and_therapy": {
+    "label": "Mental Health Counseling & Therapy",
+    "category": "Healthcare",
+    "synonyms": [
+      "counseling",
+      "counselor",
+      "therapist",
+      "psychotherapy",
+      "mental health",
+      "crisis counseling",
+      "addiction counseling"
+    ]
+  },
+  "psychology_and_psychiatry": {
+    "label": "Psychology & Psychiatry",
+    "category": "Healthcare",
+    "synonyms": [
+      "psychologist",
+      "psychiatrist",
+      "psychological assessment",
+      "behavioral health"
+    ]
+  },
+  "social_work": {
+    "label": "Social Work",
+    "category": "Healthcare",
+    "synonyms": [
+      "social worker",
+      "social work",
+      "case manager",
+      "child welfare",
+      "family support",
+      "community social worker"
+    ]
+  },
+  "physiotherapy_and_physical_therapy": {
+    "label": "Physiotherapy & Physical Therapy",
+    "category": "Healthcare",
+    "synonyms": [
+      "physiotherapy",
+      "physical therapy",
+      "physiotherapist",
+      "rehabilitation",
+      "mobility",
+      "sports therapy"
+    ]
+  },
+  "occupational_therapy": {
+    "label": "Occupational Therapy",
+    "category": "Healthcare",
+    "synonyms": [
+      "occupational therapist",
+      "occupational therapy",
+      "ot",
+      "assistive devices",
+      "ergonomics"
+    ]
+  },
+  "paramedic_and_emergency_medical_services": {
+    "label": "Paramedic & Emergency Medical Services (EMS)",
+    "category": "Healthcare",
+    "synonyms": [
+      "paramedic",
+      "emt",
+      "emergency medical",
+      "ambulance",
+      "first responder",
+      "cpr"
+    ]
+  },
+  "medical_laboratory_science": {
+    "label": "Medical Laboratory Science",
+    "category": "Healthcare",
+    "synonyms": [
+      "medical lab tech",
+      "medical laboratory",
+      "phlebotomy",
+      "blood draw",
+      "diagnostic testing"
+    ]
+  },
+  "radiology_and_medical_imaging": {
+    "label": "Radiology & Medical Imaging",
+    "category": "Healthcare",
+    "synonyms": [
+      "radiologist",
+      "x-ray technician",
+      "ultrasound tech",
+      "mri technologist",
+      "radiography"
+    ]
+  },
+  "dietetics_and_nutrition": {
+    "label": "Dietetics & Nutrition",
+    "category": "Healthcare",
+    "synonyms": [
+      "dietitian",
+      "nutritionist",
+      "clinical nutrition",
+      "meal planning",
+      "dietary guidance"
+    ]
+  },
+  "optometry_and_vision_care": {
+    "label": "Optometry & Vision Care",
+    "category": "Healthcare",
+    "synonyms": [
+      "optometrist",
+      "optician",
+      "eye doctor",
+      "vision testing",
+      "eyewear"
+    ]
+  },
+  "veterinary_medicine_and_animal_health": {
+    "label": "Veterinary Medicine & Animal Health",
+    "category": "Healthcare",
+    "synonyms": [
+      "veterinarian",
+      "vet tech",
+      "veterinary technician",
+      "animal clinic",
+      "veterinary medicine"
+    ]
+  },
+  "teaching_and_education": {
+    "label": "Teaching & Education",
+    "category": "Education, Training",
+    "synonyms": [
+      "teacher",
+      "teaching",
+      "educator",
+      "classroom instruction",
+      "lesson planning",
+      "pedagogy"
+    ]
+  },
+  "early_childhood_education": {
+    "label": "Early Childhood Education (ECE)",
+    "category": "Education, Training",
+    "synonyms": [
+      "early childhood educator",
+      "ece",
+      "daycare teacher",
+      "preschool teacher",
+      "child development"
+    ]
+  },
+  "special_education": {
+    "label": "Special Education",
+    "category": "Education, Training",
+    "synonyms": [
+      "special education",
+      "resource teacher",
+      "learning disabilities",
+      "iep",
+      "inclusive education"
+    ]
+  },
+  "higher_education_and_academic_lecturing": {
+    "label": "Higher Education & Academic Lecturing",
+    "category": "Education, Training",
+    "synonyms": [
+      "professor",
+      "lecturer",
+      "university instructor",
+      "academic research",
+      "faculty"
+    ]
+  },
+  "tutoring_and_academic_mentorship": {
+    "label": "Tutoring & Academic Mentorship",
+    "category": "Education, Training",
+    "synonyms": [
+      "tutor",
+      "tutoring",
+      "math tutor",
+      "science tutor",
+      "english tutor",
+      "homework help"
+    ]
+  },
+  "esl_and_language_instruction": {
+    "label": "ESL & Language Instruction",
+    "category": "Education, Training",
+    "synonyms": [
+      "esl",
+      "english as a second language",
+      "language teacher",
+      "french teacher",
+      "tesol",
+      "tefl"
+    ]
+  },
+  "curriculum_development_and_instructional_design": {
+    "label": "Curriculum Development & Instructional Design",
+    "category": "Education, Training",
+    "synonyms": [
+      "curriculum development",
+      "instructional design",
+      "course design",
+      "learning management systems",
+      "elearning"
+    ]
+  },
+  "school_counseling_and_guidance": {
+    "label": "School Counseling & Guidance",
+    "category": "Education, Training",
+    "synonyms": [
+      "guidance counselor",
+      "school counselor",
+      "career guidance",
+      "academic advising"
+    ]
+  },
+  "childcare_and_babysitting": {
+    "label": "Childcare & Babysitting",
+    "category": "Education, Training",
+    "synonyms": [
+      "childcare",
+      "nanny",
+      "babysitter",
+      "au pair",
+      "infant care",
+      "after school care"
+    ]
+  },
+  "customer_service_and_client_support": {
+    "label": "Customer Service & Client Support",
+    "category": "Customer Service, Sales",
+    "synonyms": [
+      "customer service",
+      "customer support",
+      "client support",
+      "customer care",
+      "help desk agent"
+    ]
+  },
+  "call_center_operations": {
+    "label": "Call Center Operations",
+    "category": "Customer Service, Sales",
+    "synonyms": [
+      "call center",
+      "teleperformance",
+      "customer service representative",
+      "inbound calls",
+      "outbound calls"
+    ]
+  },
+  "retail_sales_and_merchandising": {
+    "label": "Retail Sales & Merchandising",
+    "category": "Customer Service, Sales",
+    "synonyms": [
+      "retail sales",
+      "sales associate",
+      "cashier",
+      "merchandising",
+      "shelf stocking",
+      "store clerk"
+    ]
+  },
+  "retail_store_management": {
+    "label": "Retail Store Management",
+    "category": "Customer Service, Sales",
+    "synonyms": [
+      "store manager",
+      "retail manager",
+      "assistant manager",
+      "shift supervisor",
+      "inventory management"
+    ]
+  },
+  "b2b_and_enterprise_sales": {
+    "label": "B2B & Enterprise Sales",
+    "category": "Customer Service, Sales",
+    "synonyms": [
+      "sales",
+      "account executive",
+      "sales rep",
+      "b2b sales",
+      "business development",
+      "lead generation"
+    ]
+  },
+  "real_estate_sales_and_realtor": {
+    "label": "Real Estate Sales & Realtor",
+    "category": "Customer Service, Sales",
+    "synonyms": [
+      "realtor",
+      "real estate agent",
+      "real estate",
+      "property sales",
+      "home buying",
+      "listing agent"
+    ]
+  },
+  "property_management_and_leasing": {
+    "label": "Property Management & Leasing",
+    "category": "Customer Service, Sales",
+    "synonyms": [
+      "property manager",
+      "leasing agent",
+      "tenant relations",
+      "rental management",
+      "facility leasing"
+    ]
+  },
+  "telemarketing_and_inside_sales": {
+    "label": "Telemarketing & Inside Sales",
+    "category": "Customer Service, Sales",
+    "synonyms": [
+      "telemarketing",
+      "inside sales",
+      "cold calling",
+      "appointment setting"
+    ]
+  },
+  "cooking_and_culinary_arts": {
+    "label": "Cooking & Culinary Arts",
+    "category": "Hospitality, Tourism",
+    "synonyms": [
+      "cook",
+      "chef",
+      "culinary",
+      "line cook",
+      "prep cook",
+      "sous chef",
+      "kitchen prep",
+      "food preparation"
+    ]
+  },
+  "baking_and_pastry_arts": {
+    "label": "Baking & Pastry Arts",
+    "category": "Hospitality, Tourism",
+    "synonyms": [
+      "baker",
+      "baking",
+      "pastry chef",
+      "bread making",
+      "cake decorating",
+      "patisserie"
+    ]
+  },
+  "bartending_and_mixology": {
+    "label": "Bartending & Mixology",
+    "category": "Hospitality, Tourism",
+    "synonyms": [
+      "bartender",
+      "bartending",
+      "mixology",
+      "cocktail preparation",
+      "bar management"
+    ]
+  },
+  "barista_and_coffee_craft": {
+    "label": "Barista & Coffee Craft",
+    "category": "Hospitality, Tourism",
+    "synonyms": [
+      "barista",
+      "coffee brewing",
+      "espresso",
+      "latte art",
+      "cafe service"
+    ]
+  },
+  "food_and_beverage_service": {
+    "label": "Food & Beverage Service",
+    "category": "Hospitality, Tourism",
+    "synonyms": [
+      "server",
+      "waiter",
+      "waitress",
+      "food server",
+      "table service",
+      "banquet server",
+      "busser"
+    ]
+  },
+  "restaurant_management": {
+    "label": "Restaurant Management",
+    "category": "Hospitality, Tourism",
+    "synonyms": [
+      "restaurant manager",
+      "general manager restaurant",
+      "food and beverage manager",
+      "kitchen manager"
+    ]
+  },
+  "hotel_front_desk_and_concierge": {
+    "label": "Hotel Front Desk & Concierge",
+    "category": "Hospitality, Tourism",
+    "synonyms": [
+      "hotel front desk",
+      "concierge",
+      "guest services",
+      "hotel clerk",
+      "night audit"
+    ]
+  },
+  "travel_and_tourism_guiding": {
+    "label": "Travel & Tourism Guiding",
+    "category": "Hospitality, Tourism",
+    "synonyms": [
+      "tour guide",
+      "travel agent",
+      "tourism",
+      "heritage tours",
+      "sightseeing guide",
+      "excursions"
+    ]
+  },
+  "catering_and_event_food_service": {
+    "label": "Catering & Event Food Service",
+    "category": "Hospitality, Tourism",
+    "synonyms": [
+      "catering",
+      "caterer",
+      "banquet service",
+      "event dining",
+      "food station"
+    ]
+  },
+  "office_administration": {
+    "label": "Office Administration",
+    "category": "Administration",
+    "synonyms": [
+      "office administrator",
+      "office admin",
+      "office management",
+      "administrative coordinator"
+    ]
+  },
+  "executive_assistance": {
+    "label": "Executive Assistance",
+    "category": "Administration",
+    "synonyms": [
+      "executive assistant",
+      "ea",
+      "personal assistant",
+      "calendar management",
+      "travel arrangements",
+      "executive support"
+    ]
+  },
+  "administrative_support": {
+    "label": "Administrative Support",
+    "category": "Administration",
+    "synonyms": [
+      "administrative assistant",
+      "admin assistant",
+      "clerical support",
+      "office support"
+    ]
+  },
+  "reception_and_front_desk": {
+    "label": "Reception & Front Desk",
+    "category": "Administration",
+    "synonyms": [
+      "receptionist",
+      "front desk",
+      "switchboard",
+      "visitor greeting",
+      "mail handling"
+    ]
+  },
+  "data_entry_and_record_keeping": {
+    "label": "Data Entry & Record Keeping",
+    "category": "Administration",
+    "synonyms": [
+      "data entry",
+      "data clerk",
+      "records management",
+      "filing",
+      "transcription",
+      "typing"
+    ]
+  },
+  "virtual_assistance": {
+    "label": "Virtual Assistance",
+    "category": "Administration",
+    "synonyms": [
+      "virtual assistant",
+      "va",
+      "remote admin",
+      "email management",
+      "task management"
+    ]
+  },
+  "medical_office_administration": {
+    "label": "Medical Office Administration",
+    "category": "Administration",
+    "synonyms": [
+      "medical receptionist",
+      "medical office assistant",
+      "moa",
+      "medical billing",
+      "patient scheduling"
+    ]
+  },
+  "legal_office_administration": {
+    "label": "Legal Office Administration",
+    "category": "Administration",
+    "synonyms": [
+      "legal assistant",
+      "legal secretary",
+      "court filing",
+      "law office admin"
+    ]
+  },
+  "legal_practice_and_law": {
+    "label": "Legal Practice & Law (Lawyer)",
+    "category": "Legal, Policy",
+    "synonyms": [
+      "lawyer",
+      "attorney",
+      "legal counsel",
+      "barrister",
+      "solicitor",
+      "litigation",
+      "corporate law"
+    ]
+  },
+  "paralegal_services": {
+    "label": "Paralegal Services",
+    "category": "Legal, Policy",
+    "synonyms": [
+      "paralegal",
+      "legal research",
+      "case preparation",
+      "discovery",
+      "legal briefs"
+    ]
+  },
+  "compliance_and_regulatory_affairs": {
+    "label": "Compliance & Regulatory Affairs",
+    "category": "Legal, Policy",
+    "synonyms": [
+      "compliance",
+      "regulatory affairs",
+      "compliance officer",
+      "statutory compliance",
+      "ethics"
+    ]
+  },
+  "contract_drafting_and_review": {
+    "label": "Contract Drafting & Review",
+    "category": "Legal, Policy",
+    "synonyms": [
+      "contracts",
+      "contract administration",
+      "nda",
+      "terms of agreement",
+      "procurement contracts"
+    ]
+  },
+  "public_policy_and_government_relations": {
+    "label": "Public Policy & Government Relations",
+    "category": "Legal, Policy",
+    "synonyms": [
+      "public policy",
+      "policy analyst",
+      "government relations",
+      "municipal affairs",
+      "civic policy"
+    ]
+  },
+  "notary_public_and_document_verification": {
+    "label": "Notary Public & Document Verification",
+    "category": "Legal, Policy",
+    "synonyms": [
+      "notary",
+      "notary public",
+      "commissioner of oaths",
+      "affidavits",
+      "certifications"
+    ]
+  },
+  "court_reporting_and_transcription": {
+    "label": "Court Reporting & Transcription",
+    "category": "Legal, Policy",
+    "synonyms": [
+      "court reporter",
+      "stenographer",
+      "legal transcription",
+      "court clerk"
+    ]
+  },
+  "graphic_design": {
+    "label": "Graphic Design",
+    "category": "Design, Creative Arts",
+    "synonyms": [
+      "graphic design",
+      "graphic designer",
+      "branding",
+      "logo design",
+      "visual identity",
+      "flyers",
+      "poster design"
+    ]
+  },
+  "ui_ux_design": {
+    "label": "UI / UX Design",
+    "category": "Design, Creative Arts",
+    "synonyms": [
+      "ui design",
+      "ux design",
+      "user interface",
+      "user experience",
+      "product design",
+      "figma",
+      "wireframes",
+      "prototyping"
+    ]
+  },
+  "user_research_and_usability_testing": {
+    "label": "User Research & Usability Testing",
+    "category": "Design, Creative Arts",
+    "synonyms": [
+      "user research",
+      "usability testing",
+      "user testing",
+      "user journeys",
+      "personas"
+    ]
+  },
+  "photography": {
+    "label": "Photography",
+    "category": "Design, Creative Arts",
+    "synonyms": [
+      "photographer",
+      "photography",
+      "portrait photography",
+      "event photography",
+      "photo editing",
+      "lightroom"
+    ]
+  },
+  "videography_and_film_production": {
+    "label": "Videography & Film Production",
+    "category": "Design, Creative Arts",
+    "synonyms": [
+      "videographer",
+      "videography",
+      "camera operator",
+      "cinematography",
+      "film production"
+    ]
+  },
+  "video_editing": {
+    "label": "Video Editing",
+    "category": "Design, Creative Arts",
+    "synonyms": [
+      "video editor",
+      "video editing",
+      "premiere pro",
+      "final cut",
+      "davinci resolve",
+      "reels",
+      "youtube editing"
+    ]
+  },
+  "animation_and_motion_design": {
+    "label": "Animation & Motion Design",
+    "category": "Design, Creative Arts",
+    "synonyms": [
+      "animator",
+      "animation",
+      "motion graphics",
+      "after effects",
+      "3d animation",
+      "blender",
+      "cgi"
+    ]
+  },
+  "audio_engineering_and_music_production": {
+    "label": "Audio Engineering & Music Production",
+    "category": "Design, Creative Arts",
+    "synonyms": [
+      "audio engineer",
+      "sound engineer",
+      "music production",
+      "mixing",
+      "mastering",
+      "sound design",
+      "audacity"
+    ]
+  },
+  "podcasting_and_broadcasting": {
+    "label": "Podcasting & Broadcasting",
+    "category": "Design, Creative Arts",
+    "synonyms": [
+      "podcaster",
+      "podcasting",
+      "radio broadcasting",
+      "voiceover",
+      "audio recording",
+      "interviews"
+    ]
+  },
+  "interior_design_and_staging": {
+    "label": "Interior Design & Staging",
+    "category": "Design, Creative Arts",
+    "synonyms": [
+      "interior designer",
+      "interior design",
+      "home staging",
+      "space planning",
+      "decorating"
+    ]
+  },
+  "fashion_and_apparel_design": {
+    "label": "Fashion & Apparel Design",
+    "category": "Design, Creative Arts",
+    "synonyms": [
+      "fashion designer",
+      "tailoring",
+      "sewing",
+      "textile design",
+      "costume design",
+      "garment making"
+    ]
+  },
+  "fine_arts_and_illustration": {
+    "label": "Fine Arts & Illustration",
+    "category": "Design, Creative Arts",
+    "synonyms": [
+      "fine artist",
+      "illustrator",
+      "illustration",
+      "painting",
+      "drawing",
+      "digital art",
+      "murals"
+    ]
+  },
+  "social_media_management": {
+    "label": "Social Media Management",
+    "category": "Marketing, Communications",
+    "synonyms": [
+      "social media",
+      "social media manager",
+      "content creator",
+      "instagram",
+      "tiktok",
+      "facebook marketing",
+      "linkedin"
+    ]
+  },
+  "public_relations_and_media_relations": {
+    "label": "Public Relations (PR) & Media Relations",
+    "category": "Marketing, Communications",
+    "synonyms": [
+      "pr",
+      "public relations",
+      "media relations",
+      "press releases",
+      "spokesperson",
+      "media kit"
+    ]
+  },
+  "content_strategy_and_copywriting": {
+    "label": "Content Strategy & Copywriting",
+    "category": "Marketing, Communications",
+    "synonyms": [
+      "copywriting",
+      "copywriter",
+      "content strategy",
+      "blogging",
+      "creative writing",
+      "content marketing"
+    ]
+  },
+  "technical_writing_and_documentation": {
+    "label": "Technical Writing & Documentation",
+    "category": "Marketing, Communications",
+    "synonyms": [
+      "technical writing",
+      "technical writer",
+      "manuals",
+      "documentation",
+      "api docs",
+      "user guides"
+    ]
+  },
+  "search_engine_optimization_and_sem": {
+    "label": "Search Engine Optimization (SEO) & SEM",
+    "category": "Marketing, Communications",
+    "synonyms": [
+      "seo",
+      "sem",
+      "google ads",
+      "search marketing",
+      "keyword research",
+      "google analytics"
+    ]
+  },
+  "email_marketing_and_newsletters": {
+    "label": "Email Marketing & Newsletters",
+    "category": "Marketing, Communications",
+    "synonyms": [
+      "email marketing",
+      "mailchimp",
+      "newsletters",
+      "email campaigns",
+      "automation workflows"
+    ]
+  },
+  "journalism_and_reporting": {
+    "label": "Journalism & Reporting",
+    "category": "Marketing, Communications",
+    "synonyms": [
+      "journalist",
+      "reporter",
+      "news reporting",
+      "investigative journalism",
+      "editorial writing",
+      "photojournalism"
+    ]
+  },
+  "brand_strategy_and_brand_management": {
+    "label": "Brand Strategy & Brand Management",
+    "category": "Marketing, Communications",
+    "synonyms": [
+      "brand strategy",
+      "brand manager",
+      "brand identity",
+      "market positioning",
+      "creative campaigns"
+    ]
+  },
+  "event_planning_and_management": {
+    "label": "Event Planning & Management",
+    "category": "Marketing, Communications",
+    "synonyms": [
+      "event planning",
+      "event planner",
+      "event coordinator",
+      "conference organizer",
+      "party planner"
+    ]
+  },
+  "commercial_truck_driving_class": {
+    "label": "Commercial Truck Driving (CDL / Class 1)",
+    "category": "Transportation, Logistics",
+    "synonyms": [
+      "truck driver",
+      "cdl",
+      "class 1",
+      "long haul",
+      "freight driver",
+      "semi truck"
+    ]
+  },
+  "delivery_and_courier_driving": {
+    "label": "Delivery & Courier Driving",
+    "category": "Transportation, Logistics",
+    "synonyms": [
+      "delivery driver",
+      "courier",
+      "package delivery",
+      "local delivery",
+      "route driver"
+    ]
+  },
+  "public_transit_and_bus_driving": {
+    "label": "Public Transit & Bus Driving",
+    "category": "Transportation, Logistics",
+    "synonyms": [
+      "transit operator",
+      "bus driver",
+      "public transit",
+      "school bus driver",
+      "city transit"
+    ]
+  },
+  "taxi_and_rideshare_driving": {
+    "label": "Taxi & Rideshare Driving",
+    "category": "Transportation, Logistics",
+    "synonyms": [
+      "rideshare",
+      "taxi driver",
+      "uber driver",
+      "lyft driver",
+      "chauffeur"
+    ]
+  },
+  "warehouse_operations_and_forklift": {
+    "label": "Warehouse Operations & Forklift",
+    "category": "Transportation, Logistics",
+    "synonyms": [
+      "warehouse",
+      "forklift operator",
+      "picker packer",
+      "order picker",
+      "warehouse associate",
+      "pallet jack"
+    ]
+  },
+  "shipping_and_receiving": {
+    "label": "Shipping & Receiving",
+    "category": "Transportation, Logistics",
+    "synonyms": [
+      "shipping and receiving",
+      "shipping clerk",
+      "receiving clerk",
+      "freight handling",
+      "packing"
+    ]
+  },
+  "dispatching_and_fleet_routing": {
+    "label": "Dispatching & Fleet Routing",
+    "category": "Transportation, Logistics",
+    "synonyms": [
+      "dispatcher",
+      "dispatching",
+      "fleet management",
+      "transportation logistics",
+      "route planning"
+    ]
+  },
+  "inventory_management": {
+    "label": "Inventory Management",
+    "category": "Transportation, Logistics",
+    "synonyms": [
+      "inventory control",
+      "inventory specialist",
+      "stocker",
+      "cycle counts",
+      "stock replenishment"
+    ]
+  },
+  "community_outreach_and_engagement": {
+    "label": "Community Outreach & Engagement",
+    "category": "Civic, Community",
+    "synonyms": [
+      "community outreach",
+      "outreach",
+      "community engagement",
+      "neighborhood liaison",
+      "public consultation"
+    ]
+  },
+  "community_organizing_and_advocacy": {
+    "label": "Community Organizing & Advocacy",
+    "category": "Civic, Community",
+    "synonyms": [
+      "community organizing",
+      "grassroots organizer",
+      "advocacy",
+      "activism",
+      "campaign organizer"
+    ]
+  },
+  "volunteer_coordination_and_management": {
+    "label": "Volunteer Coordination & Management",
+    "category": "Civic, Community",
+    "synonyms": [
+      "volunteer coordinator",
+      "volunteer management",
+      "volunteer recruitment",
+      "volunteer engagement"
+    ]
+  },
+  "grant_writing_and_fundraising": {
+    "label": "Grant Writing & Fundraising",
+    "category": "Civic, Community",
+    "synonyms": [
+      "grant writing",
+      "grant writer",
+      "fundraising",
+      "fundraiser",
+      "donor stewardship",
+      "capital campaign"
+    ]
+  },
+  "nonprofit_governance_and_leadership": {
+    "label": "Nonprofit Governance & Leadership",
+    "category": "Civic, Community",
+    "synonyms": [
+      "nonprofit director",
+      "board of directors",
+      "nonprofit management",
+      "charity governance",
+      "executive leadership"
+    ]
+  },
+  "poverty_reduction_and_housing_support": {
+    "label": "Poverty Reduction & Housing Support",
+    "category": "Civic, Community",
+    "synonyms": [
+      "poverty reduction",
+      "housing support",
+      "homelessness outreach",
+      "shelter worker",
+      "tenant advocacy"
+    ]
+  },
+  "food_security_and_food_bank_coordination": {
+    "label": "Food Security & Food Bank Coordination",
+    "category": "Civic, Community",
+    "synonyms": [
+      "food security",
+      "food bank",
+      "community kitchen",
+      "meal program",
+      "community garden"
+    ]
+  },
+  "youth_mentorship_and_development": {
+    "label": "Youth Mentorship & Development",
+    "category": "Civic, Community",
+    "synonyms": [
+      "youth worker",
+      "youth mentor",
+      "child and youth worker",
+      "after school program",
+      "teen center"
+    ]
+  },
+  "environmental_and_climate_action": {
+    "label": "Environmental & Climate Action",
+    "category": "Civic, Community",
+    "synonyms": [
+      "environmental action",
+      "climate change",
+      "sustainability",
+      "conservation",
+      "recycling programs",
+      "clean energy"
+    ]
+  },
+  "equity_and_inclusion": {
+    "label": "Diversity, Equity & Inclusion (DEI)",
+    "category": "Civic, Community",
+    "synonyms": [
+      "dei",
+      "diversity equity inclusion",
+      "cultural competency",
+      "anti-racism",
+      "accessibility advisor"
+    ]
+  },
+  "digital_literacy_and_computer_tutoring": {
+    "label": "Digital Literacy & Computer Tutoring",
+    "category": "Civic, Community",
+    "synonyms": [
+      "digital literacy",
+      "computer tutoring",
+      "senior tech support",
+      "teaching tech",
+      "digital divide"
+    ]
+  },
+  "security_services_and_guarding": {
+    "label": "Security Services & Guarding",
+    "category": "Public Safety, Defense",
+    "synonyms": [
+      "security guard",
+      "security officer",
+      "loss prevention",
+      "patrol",
+      "access control",
+      "surveillance"
+    ]
+  },
+  "firefighting_and_fire_prevention": {
+    "label": "Firefighting & Fire Prevention",
+    "category": "Public Safety, Defense",
+    "synonyms": [
+      "firefighter",
+      "fire service",
+      "fire prevention",
+      "hazmat",
+      "rescue operations"
+    ]
+  },
+  "policing_and_law_enforcement": {
+    "label": "Policing & Law Enforcement",
+    "category": "Public Safety, Defense",
+    "synonyms": [
+      "police officer",
+      "policing",
+      "law enforcement",
+      "constable",
+      "patrol officer"
+    ]
+  },
+  "corrections_and_probation": {
+    "label": "Corrections & Probation",
+    "category": "Public Safety, Defense",
+    "synonyms": [
+      "correctional officer",
+      "corrections",
+      "probation officer",
+      "parole officer",
+      "rehabilitation supervisor"
+    ]
+  },
+  "emergency_dispatch": {
+    "label": "Emergency Dispatch (911)",
+    "category": "Public Safety, Defense",
+    "synonyms": [
+      "911 dispatcher",
+      "emergency call taker",
+      "telecommunicator",
+      "first responder dispatch"
+    ]
+  },
+  "occupational_health_and_safety": {
+    "label": "Occupational Health & Safety (OHS)",
+    "category": "Public Safety, Defense",
+    "synonyms": [
+      "ohs",
+      "health and safety",
+      "safety officer",
+      "workplace safety",
+      "whmis",
+      "hazard assessment"
+    ]
+  },
+  "personal_training_and_fitness_coaching": {
+    "label": "Personal Training & Fitness Coaching",
+    "category": "Sports, Fitness",
+    "synonyms": [
+      "personal trainer",
+      "fitness coach",
+      "fitness instructor",
+      "strength training",
+      "weight loss"
+    ]
+  },
+  "yoga_and_pilates_instruction": {
+    "label": "Yoga & Pilates Instruction",
+    "category": "Sports, Fitness",
+    "synonyms": [
+      "yoga instructor",
+      "yoga teacher",
+      "pilates",
+      "mindfulness",
+      "breathwork"
+    ]
+  },
+  "sports_coaching_and_athletics": {
+    "label": "Sports Coaching & Athletics",
+    "category": "Sports, Fitness",
+    "synonyms": [
+      "sports coach",
+      "athletic coach",
+      "basketball coach",
+      "soccer coach",
+      "hockey coach",
+      "athletic trainer"
+    ]
+  },
+  "aquatics_and_lifeguarding": {
+    "label": "Aquatics & Lifeguarding",
+    "category": "Sports, Fitness",
+    "synonyms": [
+      "lifeguard",
+      "swim instructor",
+      "water safety",
+      "pool operator"
+    ]
+  },
+  "recreation_program_coordination": {
+    "label": "Recreation Program Coordination",
+    "category": "Sports, Fitness",
+    "synonyms": [
+      "recreation coordinator",
+      "camp counselor",
+      "community recreation",
+      "after school sports",
+      "youth sports"
+    ]
+  },
+  "civil_and_structural_engineering": {
+    "label": "Civil & Structural Engineering",
+    "category": "Engineering",
+    "synonyms": [
+      "civil engineer",
+      "civil engineering",
+      "structural engineer",
+      "infrastructure",
+      "bridge design",
+      "road design"
+    ]
+  },
+  "mechanical_engineering": {
+    "label": "Mechanical Engineering",
+    "category": "Engineering",
+    "synonyms": [
+      "mechanical engineer",
+      "mechanical engineering",
+      "hvac design",
+      "cad",
+      "thermodynamics",
+      "machine design"
+    ]
+  },
+  "electrical_engineering": {
+    "label": "Electrical Engineering",
+    "category": "Engineering",
+    "synonyms": [
+      "electrical engineer",
+      "electrical engineering",
+      "circuit design",
+      "power systems",
+      "electronics"
+    ]
+  },
+  "architecture_and_urban_design": {
+    "label": "Architecture & Urban Design",
+    "category": "Engineering",
+    "synonyms": [
+      "architect",
+      "architecture",
+      "urban design",
+      "building design",
+      "revit",
+      "blueprints",
+      "zoning"
+    ]
+  },
+  "environmental_engineering": {
+    "label": "Environmental Engineering",
+    "category": "Engineering",
+    "synonyms": [
+      "environmental engineer",
+      "environmental engineering",
+      "water treatment",
+      "waste management",
+      "air quality"
+    ]
+  },
+  "industrial_and_process_engineering": {
+    "label": "Industrial & Process Engineering",
+    "category": "Engineering",
+    "synonyms": [
+      "industrial engineer",
+      "process engineer",
+      "manufacturing engineer",
+      "lean manufacturing",
+      "quality control"
+    ]
+  },
+  "biology_and_life_sciences": {
+    "label": "Biology & Life Sciences",
+    "category": "Science, Agriculture",
+    "synonyms": [
+      "biologist",
+      "biology",
+      "microbiology",
+      "genetics",
+      "laboratory research"
+    ]
+  },
+  "chemistry_and_materials_science": {
+    "label": "Chemistry & Materials Science",
+    "category": "Science, Agriculture",
+    "synonyms": [
+      "chemist",
+      "chemistry",
+      "chemical analysis",
+      "lab technician",
+      "spectroscopy"
+    ]
+  },
+  "environmental_science_and_ecology": {
+    "label": "Environmental Science & Ecology",
+    "category": "Science, Agriculture",
+    "synonyms": [
+      "environmental scientist",
+      "ecologist",
+      "ecology",
+      "biodiversity",
+      "conservation science"
+    ]
+  },
+  "farming_and_agricultural_operations": {
+    "label": "Farming & Agricultural Operations",
+    "category": "Science, Agriculture",
+    "synonyms": [
+      "farmer",
+      "farming",
+      "agriculture",
+      "crop management",
+      "livestock",
+      "farm operator"
+    ]
+  },
+  "horticulture_and_plant_science": {
+    "label": "Horticulture & Plant Science",
+    "category": "Science, Agriculture",
+    "synonyms": [
+      "horticulturist",
+      "plant care",
+      "greenhouse",
+      "nursery",
+      "botany",
+      "hydroponics"
+    ]
+  },
+  "forestry_and_natural_resources": {
+    "label": "Forestry & Natural Resources",
+    "category": "Science, Agriculture",
+    "synonyms": [
+      "forestry",
+      "forester",
+      "arborist",
+      "timber management",
+      "silviculture",
+      "wildfire management"
+    ]
+  },
+  "geology_and_earth_sciences": {
+    "label": "Geology & Earth Sciences",
+    "category": "Science, Agriculture",
+    "synonyms": [
+      "geologist",
+      "geology",
+      "earth science",
+      "mineral exploration",
+      "geotechnical"
+    ]
+  },
+  "problem_solving": {
+    "label": "Problem Solving",
+    "category": "Core Universal",
+    "synonyms": [
+      "problem solving",
+      "critical thinking",
+      "troubleshooting",
+      "analytical thinking",
+      "creative problem solving"
+    ]
+  },
+  "team_collaboration": {
+    "label": "Team Collaboration",
+    "category": "Core Universal",
+    "synonyms": [
+      "team collaboration",
+      "teamwork",
+      "team player",
+      "interpersonal skills",
+      "group work"
+    ]
+  },
+  "communication": {
+    "label": "Communication",
+    "category": "Core Universal",
+    "synonyms": [
+      "communication",
+      "verbal communication",
+      "written communication",
+      "listening",
+      "public speaking"
+    ]
+  },
+  "customer_empathy": {
+    "label": "Customer Empathy",
+    "category": "Core Universal",
+    "synonyms": [
+      "empathy",
+      "customer empathy",
+      "active listening",
+      "compassion",
+      "patience"
+    ]
+  },
+  "time_management_and_organization": {
+    "label": "Time Management & Organization",
+    "category": "Core Universal",
+    "synonyms": [
+      "time management",
+      "organization",
+      "multitasking",
+      "prioritization",
+      "detail oriented"
+    ]
+  },
+  "adaptability_and_quick_learning": {
+    "label": "Adaptability & Quick Learning",
+    "category": "Core Universal",
+    "synonyms": [
+      "adaptability",
+      "flexibility",
+      "quick learner",
+      "continuous learning",
+      "growth mindset"
+    ]
+  }
+}

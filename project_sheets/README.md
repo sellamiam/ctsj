@@ -1,45 +1,58 @@
-# CTSJ Project Sheets & Google Sheets Sync Hub
+# CTSJ Project Sheets & Google Drive Architecture
 
-This directory stores all **project sheets** and **templates** for Civic Tech Saint John (CTSJ) initiatives.
+This directory and its associated Google Drive folder store all **project sheets** and **templates** for Civic Tech Saint John (CTSJ) initiatives.
+
+---
+
+## 🔒 Security & Ownership (Single Owner: `sellamiam@gmail.com`)
+
+* **Firebase Account Owner:** `sellamiam@gmail.com`
+* **Firestore Database Owner:** `sellamiam@gmail.com`
+* **Google Drive Owner:** `sellamiam@gmail.com`
+* **Access Policy:** The Volunteer Database (`/admin/volunteers`) and Projects Hub (`/admin/projects`) are strictly guarded. No one outside `sellamiam@gmail.com` has permission to view volunteer data, CASL records, or organizer consoles.
 
 ---
 
 ## 📁 Files in this Directory
 
 1. **`TEMPLATE_CTSJ_Project_Sheet.csv`**:
-   - The master template for creating new project sheets.
-   - Contains all required column headers:
+   - Master template for project sheets.
+   - Column schema:
      - `Project ID` (e.g. `PRJ-001`)
-     - `Initiative Name` (e.g. `Affordable Housing Directory`)
-     - `Description` (concise mission & purpose)
+     - `Initiative Name` (e.g. `Volunteer Intake & Talent Database Platform`)
+     - `Description` (mission, civic impact, and scope)
      - `Status` (`Active`, `Planning`, `Idea`, `On Hold`, `Completed`)
-     - `Project Lead` (lead name)
-     - `Lead Email` (lead email address)
-     - `Needed Skills` (comma-separated skills matched to CTSJ taxonomy)
-     - `Channel` (Slack/Discord channel, e.g. `#housing-map`)
-     - `Repository URL` (GitHub repo or documentation link)
-     - `Last Synced` (sync timestamp or relative time)
+     - `Project Lead`
+     - `Lead Email`
+     - `Needed Skills`
+     - `Channel`
+     - `Repository URL`
+     - `Sheet URL` (direct hyperlink to sheet)
+     - `Last Synced`
 
 2. **`CTSJ_Active_Projects.csv`**:
-   - The live active project roster powering the CTSJ Organizer Console Projects Hub (`/admin/projects`).
-   - All community leads can edit their row or maintain separate sheets following the template.
+   - Active project roster starting from `PRJ-001`:
+     - `PRJ-001`: Volunteer Intake & Talent Database Platform (Status: Completed)
+     - `PRJ-002`: Projects Management Hub & Platform Landing System (Status: Completed)
+
+3. **`PROJECT_Volunteer_Intake_and_Database.csv`**:
+   - Deliverables and completion breakdown for Project 1.
+
+4. **`PROJECT_Projects_Hub_and_Landing_Page.csv`**:
+   - Deliverables and completion breakdown for Project 2.
 
 ---
 
-## 🔄 How the Web App Pulls Data from Google Sheets
+## ☁️ Google Drive Ownership & Setup
 
-The **Projects Hub** (`/admin/projects`) dynamically pulls its data in real time:
+To host these sheets on Google Drive owned by `sellamiam@gmail.com`:
 
-1. **Direct Google Sheet Web Publishing (Recommended - 100% Free, 0ms lag):**
-   - Open your Google Sheet in Google Drive.
-   - Click **File** > **Share** > **Publish to web**.
-   - Select **Entire Document** (or sheet tab) and choose **Comma-separated values (.csv)**.
-   - Copy the published URL.
-   - In the CTSJ Projects Hub (`/admin/projects`), click **Configure Sheet Link** and paste the URL.
-   - The app immediately fetches and renders the live rows directly from Google Sheets!
-
-2. **Default Bundled Project Sheet:**
-   - When no external URL is configured, the app automatically pulls from `project_sheets/CTSJ_Active_Projects.csv`.
-
-3. **Google Apps Script Webhook (Two-Way Firestore Sync):**
-   - See `scripts/google_apps_script_sync.js` for the script that automatically pushes edits from the Google Sheet into Google Cloud Firestore.
+1. Sign into Google Drive using **`sellamiam@gmail.com`**.
+2. Create a folder named: **`CTSJ - Community Project Sheets`**.
+3. Upload `TEMPLATE_CTSJ_Project_Sheet.csv` and `CTSJ_Active_Projects.csv` (Right-click > Open with Google Sheets).
+4. Keep the Google Drive folder private under your ownership:
+   - Only you (`sellamiam@gmail.com`) have full access.
+   - If a community lead needs to update their project row, share only their specific project sheet with "Can Edit" while you remain the Owner.
+5. In Google Sheets:
+   - Click **File** > **Share** > **Publish to web** > choose **Comma-separated values (.csv)**.
+   - In the Projects Hub (`/admin/projects`), click **⚙️ Configure Sheet** and paste the URL.

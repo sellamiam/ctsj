@@ -77,6 +77,14 @@ export function mapRowToProject(row, index) {
     : [];
   const channel = row["Channel"] || "#general";
   const repo = row["Repository URL"] || row["Repo"] || "";
+  const sheetUrl =
+    row["Sheet URL"] ||
+    row["Sheet"] ||
+    (id === "PRJ-001"
+      ? "/project_sheets/PROJECT_Volunteer_Intake_and_Database.csv"
+      : id === "PRJ-002"
+      ? "/project_sheets/PROJECT_Projects_Hub_and_Landing_Page.csv"
+      : "");
   const lastSynced = row["Last Synced"] || "Just now";
 
   return {
@@ -89,6 +97,7 @@ export function mapRowToProject(row, index) {
     neededSkills,
     channel,
     repo,
+    sheetUrl,
     lastSynced,
   };
 }

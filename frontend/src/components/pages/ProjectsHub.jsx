@@ -216,7 +216,21 @@ export default function ProjectsHub() {
                   return (
                     <tr key={proj.id} className="hover:bg-[#F9F9FB] transition">
                       <td className="py-3.5 px-4 font-mono font-bold text-xs text-[#0071E3]">
-                        {proj.id}
+                        {proj.sheetUrl ? (
+                          <a
+                            href={proj.sheetUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            download={proj.sheetUrl.endsWith(".csv") ? `${proj.id}_sheet.csv` : undefined}
+                            className="inline-flex items-center gap-1 hover:underline hover:text-[#0077ED] transition bg-[#F2F7FF] px-2 py-1 rounded-md"
+                            title={`Open / download project sheet for ${proj.id}`}
+                          >
+                            <span>{proj.id}</span>
+                            <span className="text-[10px]">↗</span>
+                          </a>
+                        ) : (
+                          proj.id
+                        )}
                       </td>
                       <td className="py-3.5 px-4 max-w-sm">
                         <div className="font-semibold text-sm text-[#1D1D1F]">
