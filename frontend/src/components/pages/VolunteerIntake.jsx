@@ -7,6 +7,7 @@ import {
 import LOGO from "../Logo";
 import { createSubmission } from "@/services/submissionService";
 import { getVolunteersByEmail } from "@/services/retrievalService";
+import { getEmailDomainSuggestions } from "@/constants/emailDomains";
 import SubmittedPage from "./SubmittedPage";
 
 /**
@@ -77,6 +78,8 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
 
   // UI state
   const [isExistingUser, setIsExistingUser] = useState(false);
+  const [isEmailDropdownOpen, setIsEmailDropdownOpen] = useState(false);
+  const [emailHighlightedIdx, setEmailHighlightedIdx] = useState(0);
   const [skillQuery, setSkillQuery] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [showBioModal, setShowBioModal] = useState(false);
@@ -88,7 +91,9 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
   const [kioskCountdown, setKioskCountdown] = useState(10);
 
   const autocompleteRef = useRef(null);
+  const emailContainerRef = useRef(null);
   const skillInputRef = useRef(null);
+  const phoneInputRef = useRef(null);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -99,6 +104,12 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
       ) {
         setIsDropdownOpen(false);
       }
+      if (
+        emailContainerRef.current &&
+        !emailContainerRef.current.contains(event.target)
+      ) {
+        setIsEmailDropdownOpen(false);
+      }
     }
     document.addEventListener("mousedown", handleClickOutside);
     document.addEventListener("touchstart", handleClickOutside);
@@ -108,6 +119,11 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
     };
   }, []);
 
+  // Compute email domain suggestions
+  const emailDomainSuggestions = useMemo(() => {
+    return getEmailDomainSuggestions(email, 10);
+  }, [email]);
+
   // Handle skill search autocomplete
   const skillSuggestions = useMemo(() => {
     if (skillQuery.trim().length === 0) return [];
@@ -116,12 +132,13 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
     );
   }, [skillQuery, selectedSkills]);
 
-  // Handle on-blur email lookup
-  const handleEmailBlur = async () => {
-    if (!email || !email.includes("@")) return;
+  // Email profile lookup helper
+  const lookupEmailProfile = async (targetEmail) => {
+    const clean = (targetEmail || "").toLowerCase().trim();
+    if (!clean || !clean.includes("@")) return;
 
     try {
-      const profiles = await getVolunteersByEmail(email.toLowerCase().trim());
+      const profiles = await getVolunteersByEmail(clean);
       if (profiles && profiles.length > 0) {
         const profile = profiles[0];
         setIsExistingUser(true);
@@ -137,6 +154,58 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
       }
     } catch (err) {
       console.log("Email check notice:", err);
+    }
+  };
+
+  // Handle on-blur email lookup
+  const handleEmailBlur = async () => {
+    lookupEmailProfile(email);
+  };
+
+  // Handle autocomplete domain selection
+  const handleSelectEmailDomain = (domain) => {
+    const { prefix } = getEmailDomainSuggestions(email);
+    const fullEmail = `${prefix}@${domain}`;
+    setEmail(fullEmail);
+    setIsEmailDropdownOpen(false);
+    setEmailHighlightedIdx(0);
+    lookupEmailProfile(fullEmail);
+
+    // Smoothly focus and scroll phone input into view
+    setTimeout(() => {
+      if (phoneInputRef.current) {
+        phoneInputRef.current.focus();
+        phoneInputRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }, 15);
+  };
+
+  // Keyboard navigation for email autocomplete
+  const handleEmailKeyDown = (e) => {
+    if (!isEmailDropdownOpen || emailDomainSuggestions.matches.length === 0) {
+      if (e.key === "@") {
+        setIsEmailDropdownOpen(true);
+      }
+      return;
+    }
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setEmailHighlightedIdx((prev) =>
+        prev < emailDomainSuggestions.matches.length - 1 ? prev + 1 : 0
+      );
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setEmailHighlightedIdx((prev) =>
+        prev > 0 ? prev - 1 : emailDomainSuggestions.matches.length - 1
+      );
+    } else if (e.key === "Enter" || e.key === "Tab") {
+      if (emailDomainSuggestions.matches[emailHighlightedIdx]) {
+        e.preventDefault();
+        handleSelectEmailDomain(emailDomainSuggestions.matches[emailHighlightedIdx]);
+      }
+    } else if (e.key === "Escape") {
+      setIsEmailDropdownOpen(false);
     }
   };
 
@@ -320,7 +389,8 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
               Your Information
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
+              {/* Email Address with Domain Autocomplete */}
+              <div className="relative" ref={emailContainerRef}>
                 <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">
                   Email Address <span className="text-[#0071E3]">*</span>
                 </label>
@@ -328,11 +398,78 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
                   type="email"
                   required
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  onBlur={handleEmailBlur}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setEmail(val);
+                    setEmailHighlightedIdx(0);
+                    // Open dropdown if user has typed @ or at least 2 chars
+                    if (val.includes("@") || val.length >= 2) {
+                      setIsEmailDropdownOpen(true);
+                    } else {
+                      setIsEmailDropdownOpen(false);
+                    }
+                  }}
+                  onFocus={() => {
+                    if (email.includes("@") || email.length >= 2) {
+                      setIsEmailDropdownOpen(true);
+                    }
+                  }}
+                  onKeyDown={handleEmailKeyDown}
+                  onBlur={() => {
+                    // Small delay to allow click/tap on dropdown item to register
+                    setTimeout(() => {
+                      setIsEmailDropdownOpen(false);
+                    }, 200);
+                    handleEmailBlur();
+                  }}
                   placeholder="name@example.com"
+                  autoComplete="email"
                   className="w-full px-3.5 py-2.5 bg-[#FBFBFD] border border-[#E5E5EA] rounded-xl text-sm text-[#1D1D1F] placeholder-[#86868B]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071E3]/30 focus:border-[#0071E3] transition"
                 />
+
+                {/* Autocomplete Dropdown */}
+                {isEmailDropdownOpen && emailDomainSuggestions.matches.length > 0 && (
+                  <div
+                    className="absolute z-40 left-0 right-0 mt-1.5 bg-white border border-[#E5E5EA] rounded-2xl shadow-xl overflow-hidden max-h-60 overflow-y-auto animate-fadeIn"
+                    onMouseDown={(e) => e.preventDefault()} // Prevents premature input blur
+                  >
+                    <div className="px-3 py-1.5 bg-[#FBFBFD] border-b border-[#E5E5EA] text-[10px] font-semibold uppercase tracking-wider text-[#86868B] flex items-center justify-between">
+                      <span>Suggested Domains</span>
+                      <span className="text-[9px] font-normal text-[#86868B]">Click or ↵ to complete</span>
+                    </div>
+                    {emailDomainSuggestions.matches.map((domain, idx) => {
+                      const isHighlighted = idx === emailHighlightedIdx;
+                      const completedAddr = `${emailDomainSuggestions.prefix}@${domain}`;
+                      return (
+                        <button
+                          key={domain}
+                          type="button"
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            handleSelectEmailDomain(domain);
+                          }}
+                          className={`w-full px-3.5 py-2.5 text-left text-xs flex items-center justify-between transition ${
+                            isHighlighted
+                              ? "bg-[#F2F7FF] text-[#0071E3] font-medium"
+                              : "text-[#1D1D1F] hover:bg-[#F9F9FB]"
+                          }`}
+                        >
+                          <div className="flex items-center gap-1.5 truncate">
+                            <span className="text-[#86868B]">@</span>
+                            <span className="font-semibold">{domain}</span>
+                            <span className="text-[11px] text-[#86868B]/70 ml-1 hidden sm:inline truncate">
+                              ({completedAddr})
+                            </span>
+                          </div>
+                          <span className="text-[10px] text-[#0071E3] font-mono shrink-0 flex items-center gap-0.5">
+                            <span>Next: Tel</span>
+                            <span>→</span>
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
 
               <div>
@@ -343,6 +480,7 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
                   </span>
                 </label>
                 <input
+                  ref={phoneInputRef}
                   type="tel"
                   value={tel}
                   onChange={handlePhoneChange}
