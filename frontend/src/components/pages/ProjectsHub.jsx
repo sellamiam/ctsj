@@ -51,6 +51,7 @@ export default function ProjectsHub() {
   const activeCount = projects.filter((p) => p.status.toLowerCase() === "active").length;
   const planningCount = projects.filter((p) => p.status.toLowerCase() === "planning").length;
   const ideaCount = projects.filter((p) => p.status.toLowerCase() === "idea").length;
+  const completedCount = projects.filter((p) => p.status.toLowerCase() === "completed").length;
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
@@ -169,6 +170,16 @@ export default function ProjectsHub() {
           >
             Idea ({ideaCount})
           </button>
+          <button
+            onClick={() => setFilterStatus("Completed")}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition ${
+              filterStatus.toLowerCase() === "completed"
+                ? "bg-[#1D1D1F] text-white shadow-xs"
+                : "bg-white text-[#86868B] border border-[#E5E5EA] hover:text-[#1D1D1F]"
+            }`}
+          >
+            Completed ({completedCount})
+          </button>
         </div>
         <span className="text-xs text-[#86868B] font-medium">
           Showing {filtered.length} of {projects.length} initiatives
@@ -220,7 +231,9 @@ export default function ProjectsHub() {
                       <td className="py-3.5 px-4">
                         <span
                           className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
-                            statusNormalized === "active"
+                            statusNormalized === "completed"
+                              ? "bg-purple-100 text-purple-800"
+                              : statusNormalized === "active"
                               ? "bg-emerald-100 text-emerald-800"
                               : statusNormalized === "planning"
                               ? "bg-amber-100 text-amber-800"
