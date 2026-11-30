@@ -5,7 +5,9 @@ export default function VolunteerDatabase() {
   const [volunteers, setVolunteers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedRole, setSelectedRole] = useState("All");
   const [selectedCity, setSelectedCity] = useState("All");
+  const [selectedAvailability, setSelectedAvailability] = useState("All");
   const [selectedSkillFilter, setSelectedSkillFilter] = useState("All");
   const [selectedIds, setSelectedIds] = useState(new Set());
 
@@ -21,13 +23,34 @@ export default function VolunteerDatabase() {
     loadData();
   }, []);
 
-  // Compute unique cities and skills for filter dropdowns
+  // Compute unique roles, cities, availabilities, and skills for filter dropdowns
+  const allRoles = useMemo(() => {
+    const set = new Set();
+    volunteers.forEach((v) => {
+      set.add(v.role || "Volunteer");
+    });
+    return Array.from(set).sort();
+  }, [volunteers]);
+
   const allCities = useMemo(() => {
     const set = new Set();
     volunteers.forEach((v) => {
       if (v.city) set.add(v.city);
     });
     return Array.from(set).sort();
+  }, [volunteers]);
+
+  const allAvailabilities = useMemo(() => {
+    const set = new Set();
+    volunteers.forEach((v) => {
+      (v.availability?.days || []).forEach((d) => set.add(d));
+    });
+    const standardDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    const ordered = standardDays.filter((d) => set.has(d));
+    set.forEach((d) => {
+      if (!ordered.includes(d)) ordered.push(d);
+    });
+    return ordered;
   }, [volunteers]);
 
   const allSkills = useMemo(() => {
@@ -49,14 +72,38 @@ export default function VolunteerDatabase() {
       const matchesSearch =
         !q || name.includes(q) || email.includes(q) || skillsStr.includes(q);
 
+      const volunteerRole = v.role || "Volunteer";
+      const matchesRole =
+        selectedRole === "All" || volunteerRole === selectedRole;
+
       const matchesCity = selectedCity === "All" || v.city === selectedCity;
+
+      const matchesAvailability =
+        selectedAvailability === "All" ||
+        (v.availability?.days || []).some(
+          (d) => d.toLowerCase() === selectedAvailability.toLowerCase()
+        );
+
       const matchesSkill =
         selectedSkillFilter === "All" ||
         (v.skills || []).includes(selectedSkillFilter);
 
-      return matchesSearch && matchesCity && matchesSkill;
+      return (
+        matchesSearch &&
+        matchesRole &&
+        matchesCity &&
+        matchesAvailability &&
+        matchesSkill
+      );
     });
-  }, [volunteers, searchQuery, selectedCity, selectedSkillFilter]);
+  }, [
+    volunteers,
+    searchQuery,
+    selectedRole,
+    selectedCity,
+    selectedAvailability,
+    selectedSkillFilter,
+  ]);
 
   // Selection states for filtered rows
   const allFilteredSelected = useMemo(() => {
@@ -248,6 +295,21 @@ export default function VolunteerDatabase() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {/* 1. All Roles */}
+          <select
+            value={selectedRole}
+            onChange={(e) => setSelectedRole(e.target.value)}
+            className="bg-[#FBFBFD] border border-[#E5E5EA] rounded-xl px-3 py-2 text-xs text-[#1D1D1F] focus:outline-none"
+          >
+            <option value="All">All Roles</option>
+            {allRoles.map((r) => (
+              <option key={r} value={r}>
+                {r}
+              </option>
+            ))}
+          </select>
+
+          {/* 2. All Cities (remains between All Roles and All Availability) */}
           <select
             value={selectedCity}
             onChange={(e) => setSelectedCity(e.target.value)}
@@ -261,6 +323,21 @@ export default function VolunteerDatabase() {
             ))}
           </select>
 
+          {/* 3. All Availability */}
+          <select
+            value={selectedAvailability}
+            onChange={(e) => setSelectedAvailability(e.target.value)}
+            className="bg-[#FBFBFD] border border-[#E5E5EA] rounded-xl px-3 py-2 text-xs text-[#1D1D1F] focus:outline-none"
+          >
+            <option value="All">All Availability</option>
+            {allAvailabilities.map((a) => (
+              <option key={a} value={a}>
+                {a}
+              </option>
+            ))}
+          </select>
+
+          {/* 4. All Skills */}
           <select
             value={selectedSkillFilter}
             onChange={(e) => setSelectedSkillFilter(e.target.value)}
