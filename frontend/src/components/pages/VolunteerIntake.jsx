@@ -402,15 +402,15 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
                     const val = e.target.value;
                     setEmail(val);
                     setEmailHighlightedIdx(0);
-                    // Open dropdown if user has typed @ or at least 2 chars
-                    if (val.includes("@") || val.length >= 2) {
+                    // ONLY open dropdown once user hits @
+                    if (val.includes("@")) {
                       setIsEmailDropdownOpen(true);
                     } else {
                       setIsEmailDropdownOpen(false);
                     }
                   }}
                   onFocus={() => {
-                    if (email.includes("@") || email.length >= 2) {
+                    if (email.includes("@")) {
                       setIsEmailDropdownOpen(true);
                     }
                   }}
@@ -433,9 +433,8 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
                     className="absolute z-40 left-0 right-0 mt-1.5 bg-white border border-[#E5E5EA] rounded-2xl shadow-xl overflow-hidden max-h-60 overflow-y-auto animate-fadeIn"
                     onMouseDown={(e) => e.preventDefault()} // Prevents premature input blur
                   >
-                    <div className="px-3 py-1.5 bg-[#FBFBFD] border-b border-[#E5E5EA] text-[10px] font-semibold uppercase tracking-wider text-[#86868B] flex items-center justify-between">
-                      <span>Suggested Domains</span>
-                      <span className="text-[9px] font-normal text-[#86868B]">Click or ↵ to complete</span>
+                    <div className="px-3 py-1.5 bg-[#FBFBFD] border-b border-[#E5E5EA] text-[10px] font-semibold uppercase tracking-wider text-[#86868B]">
+                      Suggested Domains
                     </div>
                     {emailDomainSuggestions.matches.map((domain, idx) => {
                       const isHighlighted = idx === emailHighlightedIdx;
@@ -461,10 +460,6 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
                               ({completedAddr})
                             </span>
                           </div>
-                          <span className="text-[10px] text-[#0071E3] font-mono shrink-0 flex items-center gap-0.5">
-                            <span>Next: Tel</span>
-                            <span>→</span>
-                          </span>
                         </button>
                       );
                     })}

@@ -132,19 +132,13 @@ export const TOP_EMAIL_DOMAINS = [
 export function getEmailDomainSuggestions(input, limit = 8) {
   if (!input || typeof input !== "string") return { prefix: "", matches: [] };
   const trimmed = input.trim();
-  if (trimmed.length < 2) return { prefix: "", matches: [] };
 
+  // ONLY show suggestions once the user types '@'
   const atIndex = trimmed.indexOf("@");
-  let prefix = "";
-  let domainQuery = "";
+  if (atIndex === -1) return { prefix: "", matches: [] };
 
-  if (atIndex === -1) {
-    prefix = trimmed;
-    domainQuery = "";
-  } else {
-    prefix = trimmed.slice(0, atIndex);
-    domainQuery = trimmed.slice(atIndex + 1).toLowerCase();
-  }
+  const prefix = trimmed.slice(0, atIndex);
+  const domainQuery = trimmed.slice(atIndex + 1).toLowerCase();
 
   if (!prefix) return { prefix: "", matches: [] };
 
