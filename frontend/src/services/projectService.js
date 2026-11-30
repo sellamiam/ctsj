@@ -102,11 +102,27 @@ export function mapRowToProject(row, index) {
   };
 }
 
+export function normalizeGoogleSheetUrl(rawUrl) {
+  if (!rawUrl) return rawUrl;
+  const trimmed = rawUrl.trim();
+  // Automatically convert standard Google Sheet sharing/edit URLs to direct CSV export
+  const match = trimmed.match(/docs\.google\.com\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
+  if (match && !trimmed.includes("pub?output=csv") && !trimmed.includes("export?format=csv")) {
+    const spreadsheetId = match[1];
+    const gidMatch = trimmed.match(/gid=([0-9]+)/);
+    const gidParam = gidMatch ? `&gid=${gidMatch[1]}` : "";
+    return `https://docs.google.com/spreadsheets/d/${spreadsheetId}/export?format=csv${gidParam}`;
+  }
+  return trimmed;
+}
+
 export async function fetchProjectsFromSheet(customUrl = null) {
-  const url =
+  const rawUrl =
     customUrl ||
     localStorage.getItem("ctsj_projects_sheet_url") ||
     "/project_sheets/CTSJ_Active_Projects.csv";
+
+  const url = normalizeGoogleSheetUrl(rawUrl);
 
   try {
     const response = await fetch(url, { cache: "no-cache" });

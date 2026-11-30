@@ -47,14 +47,29 @@ export default function ProjectsHub() {
     }, 1200);
   };
 
-  const filtered = projects.filter(
-    (p) => filterStatus === "All" || p.status.toLowerCase() === filterStatus.toLowerCase()
-  );
+  const filtered = projects.filter((p) => {
+    if (filterStatus === "All") return true;
+    const s = (p.status || "").toLowerCase();
+    const f = filterStatus.toLowerCase();
+    if (f === "in progress") return s === "in progress" || s === "active";
+    if (f === "backlog") return s === "backlog" || s === "planning" || s === "idea";
+    return s === f;
+  });
 
-  const activeCount = projects.filter((p) => p.status.toLowerCase() === "active").length;
-  const planningCount = projects.filter((p) => p.status.toLowerCase() === "planning").length;
-  const ideaCount = projects.filter((p) => p.status.toLowerCase() === "idea").length;
-  const completedCount = projects.filter((p) => p.status.toLowerCase() === "completed").length;
+  const backlogCount = projects.filter((p) => {
+    const s = (p.status || "").toLowerCase();
+    return s === "backlog" || s === "planning" || s === "idea";
+  }).length;
+  const inProgressCount = projects.filter((p) => {
+    const s = (p.status || "").toLowerCase();
+    return s === "in progress" || s === "active";
+  }).length;
+  const completedCount = projects.filter(
+    (p) => (p.status || "").toLowerCase() === "completed"
+  ).length;
+  const blockedCount = projects.filter(
+    (p) => (p.status || "").toLowerCase() === "blocked"
+  ).length;
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
@@ -166,34 +181,24 @@ export default function ProjectsHub() {
             All ({projects.length})
           </button>
           <button
-            onClick={() => setFilterStatus("Active")}
+            onClick={() => setFilterStatus("Backlog")}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition ${
-              filterStatus.toLowerCase() === "active"
+              filterStatus.toLowerCase() === "backlog"
                 ? "bg-[#1D1D1F] text-white shadow-xs"
                 : "bg-white text-[#86868B] border border-[#E5E5EA] hover:text-[#1D1D1F]"
             }`}
           >
-            Active ({activeCount})
+            Backlog ({backlogCount})
           </button>
           <button
-            onClick={() => setFilterStatus("Planning")}
+            onClick={() => setFilterStatus("In progress")}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition ${
-              filterStatus.toLowerCase() === "planning"
+              filterStatus.toLowerCase() === "in progress"
                 ? "bg-[#1D1D1F] text-white shadow-xs"
                 : "bg-white text-[#86868B] border border-[#E5E5EA] hover:text-[#1D1D1F]"
             }`}
           >
-            Planning ({planningCount})
-          </button>
-          <button
-            onClick={() => setFilterStatus("Idea")}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition ${
-              filterStatus.toLowerCase() === "idea"
-                ? "bg-[#1D1D1F] text-white shadow-xs"
-                : "bg-white text-[#86868B] border border-[#E5E5EA] hover:text-[#1D1D1F]"
-            }`}
-          >
-            Idea ({ideaCount})
+            In progress ({inProgressCount})
           </button>
           <button
             onClick={() => setFilterStatus("Completed")}
@@ -204,6 +209,16 @@ export default function ProjectsHub() {
             }`}
           >
             Completed ({completedCount})
+          </button>
+          <button
+            onClick={() => setFilterStatus("Blocked")}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-medium transition ${
+              filterStatus.toLowerCase() === "blocked"
+                ? "bg-[#1D1D1F] text-white shadow-xs"
+                : "bg-white text-[#86868B] border border-[#E5E5EA] hover:text-[#1D1D1F]"
+            }`}
+          >
+            Blocked ({blockedCount})
           </button>
         </div>
         <span className="text-xs text-[#86868B] font-medium">
@@ -271,12 +286,12 @@ export default function ProjectsHub() {
                         <span
                           className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
                             statusNormalized === "completed"
-                              ? "bg-purple-100 text-purple-800"
-                              : statusNormalized === "active"
-                              ? "bg-emerald-100 text-emerald-800"
-                              : statusNormalized === "planning"
-                              ? "bg-amber-100 text-amber-800"
-                              : "bg-blue-100 text-blue-800"
+                              ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
+                              : statusNormalized === "in progress" || statusNormalized === "active"
+                              ? "bg-blue-100 text-blue-800 border border-blue-200"
+                              : statusNormalized === "blocked"
+                              ? "bg-rose-100 text-rose-800 border border-rose-200"
+                              : "bg-slate-100 text-slate-800 border border-slate-200"
                           }`}
                         >
                           {proj.status}
