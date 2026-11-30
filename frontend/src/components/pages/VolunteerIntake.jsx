@@ -88,6 +88,7 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
   const [kioskCountdown, setKioskCountdown] = useState(10);
 
   const autocompleteRef = useRef(null);
+  const skillInputRef = useRef(null);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -161,6 +162,11 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
     }
     setSkillQuery("");
     setIsDropdownOpen(false);
+
+    // Keep cursor on the skill field so user can continuously enter the next skill
+    setTimeout(() => {
+      skillInputRef.current?.focus();
+    }, 10);
   };
 
   const removeSkill = (skillLabel) => {
@@ -467,6 +473,7 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
             <div className="relative" ref={autocompleteRef}>
               <div className="flex gap-2">
                 <input
+                  ref={skillInputRef}
                   type="text"
                   value={skillQuery}
                   onFocus={() => setIsDropdownOpen(true)}
@@ -497,6 +504,7 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
                 {skillQuery.trim().length > 0 && (
                   <button
                     type="button"
+                    onMouseDown={(e) => e.preventDefault()}
                     onClick={() => {
                       const trimmed = skillQuery.trim();
                       if (trimmed.length > 0) {
@@ -525,6 +533,7 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
                   {!selectedSkills.includes(skillQuery.trim()) && (
                     <button
                       type="button"
+                      onMouseDown={(e) => e.preventDefault()}
                       onClick={() => addSkill(skillQuery.trim())}
                       className="w-full px-4 py-3 text-left text-sm bg-[#F5F9FF] hover:bg-[#EBF3FF] flex items-center justify-between text-[#0071E3] font-medium transition"
                     >
@@ -542,6 +551,7 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
                     <button
                       key={item.id}
                       type="button"
+                      onMouseDown={(e) => e.preventDefault()}
                       onClick={() => addSkill(item.label)}
                       className="w-full px-4 py-2.5 text-left text-sm hover:bg-[#F5F5F7] flex items-center justify-between text-[#1D1D1F] transition"
                     >
