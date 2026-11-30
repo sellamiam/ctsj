@@ -67,7 +67,7 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
   const [tel, setTel] = useState("");
   const [role, setRole] = useState("Volunteer");
   const [city, setCity] = useState("Saint John, NB");
-  const [selectedSkills, setSelectedSkills] = useState(["React", "Python"]);
+  const [selectedSkills, setSelectedSkills] = useState(["Community Outreach"]);
   const [availability, setAvailability] = useState({
     days: ["Tue"],
     slots: { Tue: ["Evening"] },
@@ -491,7 +491,7 @@ export default function VolunteerIntakeForm({ kioskMode = false }) {
                       }
                     }
                   }}
-                  placeholder="Type a skill (e.g. Project Management, Python, Figma, GIS)..."
+                  placeholder="Type a skill or role (e.g. Consulting, Accounting, Hairdressing, Coding)..."
                   className="flex-1 px-3.5 py-2.5 bg-[#FBFBFD] border border-[#E5E5EA] rounded-xl text-sm text-[#1D1D1F] placeholder-[#86868B]/60 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0071E3]/30 focus:border-[#0071E3] transition"
                 />
                 {skillQuery.trim().length > 0 && (
