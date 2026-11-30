@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Civic Tech Saint John (CTSJ) — Platform Architecture & Runbook</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 14mm 14mm 14mm 14mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1d1d1f;
+      background: #ffffff;
+      line-height: 1.45;
+      font-size: 11px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header-box {
+      border-bottom: 2px solid #0071e3;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #1d1d1f;
+      letter-spacing: -0.5px;
+      margin: 0 0 4px 0;
+    }
+
+    .subtitle {
+      font-size: 11px;
+      color: #86868b;
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .badge-pill {
+      background: #e8f2ff;
+      color: #0071e3;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      display: inline-block;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: #fbfbfd;
+      border: 1px solid #e5e5ea;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 14px;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .meta-label {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #86868b;
+      letter-spacing: 0.5px;
+    }
+
+    .meta-val {
+      font-size: 11px;
+      font-weight: 600;
+      color: #1d1d1f;
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    .meta-val a {
+      color: #0071e3;
+      text-decoration: none;
+    }
+
+    h2 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1d1d1f;
+      border-bottom: 1px solid #e5e5ea;
+      padding-bottom: 4px;
+      margin: 14px 0 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    h3 {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d1d1f;
+      margin: 8px 0 4px 0;
+    }
+
+    p {
+      margin: 0 0 6px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 8px 0;
+      padding-left: 18px;
+    }
+
+    li {
+      margin-bottom: 3px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e5ea;
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      page-break-inside: avoid;
+    }
+
+    .callout {
+      background: #f0f7ff;
+      border-left: 3px solid #0071e3;
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      margin: 8px 0;
+      font-size: 10.5px;
+    }
+
+    .warning-callout {
+      background: #fff8f0;
+      border-left: 3px solid #ff9500;
+      padding: 8px 10px;
+      border-radius: 0 6px 6px 0;
+      margin: 8px 0;
+      font-size: 10.5px;
+    }
+
+    pre, code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+    }
+
+    code {
+      background: #f2f2f7;
+      padding: 1.5px 4px;
+      border-radius: 4px;
+      color: #1d1d1f;
+    }
+
+    pre {
+      background: #1d1d1f;
+      color: #f5f5f7;
+      padding: 8px 10px;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 4px 0 8px 0;
+      line-height: 1.35;
+      page-break-inside: avoid;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      page-break-inside: avoid;
+    }
+
+    .status-tag {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      display: inline-block;
+      text-transform: uppercase;
+    }
+
+    .status-complete {
+      background: #e8f8f0;
+      color: #138848;
+    }
+
+    .status-wip {
+      background: #f5ebff;
+      color: #7928ca;
+    }
+
+    .diagram-container {
+      background: #fbfbfd;
+      border: 1px solid #e5e5ea;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      page-break-inside: avoid;
+    }
+
+    .diagram-col {
+      flex: 1;
+      background: #ffffff;
+      border: 1px solid #e5e5ea;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 9.5px;
+    }
+
+    .diagram-col-title {
+      font-weight: 700;
+      font-size: 10px;
+      color: #0071e3;
+      border-bottom: 1px solid #f2f2f7;
+      padding-bottom: 3px;
+      margin-bottom: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+      margin-bottom: 8px;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      border: 1px solid #e5e5ea;
+      padding: 5px 8px;
+      text-align: left;
+    }
+
+    th {
+      background: #fbfbfd;
+      font-weight: 700;
+      color: #86868b;
+      text-transform: uppercase;
+      font-size: 9px;
+    }
+
+    .footer {
+      border-top: 1px solid #e5e5ea;
+      padding-top: 8px;
+      margin-top: 14px;
+      font-size: 9px;
+      color: #86868b;
+      display: flex;
+      justify-content: space-between;
+      page-break-before: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <div class="header-box">
+    <div>
+      <h1 class="title">Civic Tech Saint John (CTSJ)</h1>
+      <p class="subtitle">Community Volunteer & Initiatives Platform &bull; Architecture & Runbook</p>
+    </div>
+    <div style="text-align: right;">
+      <span class="badge-pill">Production v1.0</span>
+      <div style="font-size: 9px; color: #86868b; margin-top: 3px;">Date: November 2026</div>
+    </div>
+  </div>
+
+  <!-- META METRICS -->
+  <div class="meta-grid">
+    <div class="meta-item">
+      <span class="meta-label">Live Platform URL</span>
+      <span class="meta-val"><a href="https://ctsj-platform.web.app">ctsj-platform.web.app</a></span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">GitHub Repository</span>
+      <span class="meta-val"><a href="https://github.com/sellamiam/ctsj">sellamiam/ctsj</a></span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Owner & Administrator</span>
+      <span class="meta-val">sellamiam@gmail.com</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Monthly Cloud Cost</span>
+      <span class="meta-val" style="color: #138848;">$0.00 (Firebase Spark Free Tier)</span>
+    </div>
+  </div>
+
+  <!-- SECTION 1: MISSION & SUMMARY -->
+  <h2>1. Project Mission & Summary</h2>
+  <p>
+    Civic Tech Saint John (CTSJ) provides digital infrastructure for volunteers and community initiatives across Greater Saint John, New Brunswick.
+    The platform eliminates technical onboarding barriers with an ultra-accessible, mobile-first intake flow, connects to a Cloud Firestore database, and provides organizers with secure talent pools and project sheets.
+  </p>
+
+  <!-- WORKFLOW ARCHITECTURE -->
+  <div class="diagram-container">
+    <div class="diagram-col">
+      <div class="diagram-col-title">1. Public Layer (/)</div>
+      <strong>Volunteer Intake Form</strong><br/>
+      &bull; 275+ career skills autocomplete<br/>
+      &bull; Phone auto-dash (514-612-3456)<br/>
+      &bull; CASL express email consent<br/>
+      &bull; Email blur auto-profile recall
+    </div>
+    <div class="diagram-col">
+      <div class="diagram-col-title">2. Security Gate</div>
+      <strong>AdminAuthGuard</strong><br/>
+      &bull; Restricted to Firebase Account Owner<br/>
+      &bull; <strong>sellamiam@gmail.com</strong> only<br/>
+      &bull; 403 Forbidden for all other accounts<br/>
+      &bull; Zero leak to unauthorized users
+    </div>
+    <div class="diagram-col">
+      <div class="diagram-col-title">3. Admin Consoles (/admin/*)</div>
+      <strong>Talent DB & Projects Hub</strong><br/>
+      &bull; Select All & row checkboxes<br/>
+      &bull; Multi-select CASL CSV export<br/>
+      &bull; 4-tier filter bar (Roles, Cities, Days)<br/>
+      &bull; Google Sheets sync & template links
+    </div>
+    <div class="diagram-col">
+      <div class="diagram-col-title">4. Persistence Layer</div>
+      <strong>Cloud Firestore & Google Drive</strong><br/>
+      &bull; Serverless client-side SDK ($0 cost)<br/>
+      &bull; Security rules locked to owner<br/>
+      &bull; Central project_sheets/ repository<br/>
+      &bull; Google Drive private ownership
+    </div>
+  </div>
+
+  <!-- SECTION 2: COMPONENT STATUS -->
+  <h2>2. Platform Components & Status</h2>
+  <div class="grid-2">
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+        <h3 style="margin: 0;">👥 Volunteer Intake & Talent Database</h3>
+        <span class="status-tag status-complete">Complete</span>
+      </div>
+      <p style="color: #48484a; font-size: 10px;">
+        Full-stack volunteer platform: mobile-first intake form with 275+ career skills autocomplete, phone auto-dash format, Cloud Firestore persistence, and unlisted organizer talent console with multi-select CASL CSV export.
+      </p>
+      <ul>
+        <li><strong>Intake Form:</strong> Continuous typing auto-focus, terms modal, zero technical jargon.</li>
+        <li><strong>Database Console:</strong> Dedicated Role, City, Availability columns; Select All checkbox; single-click per-row CSV export.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+        <h3 style="margin: 0;">📁 Projects Management & Sync Hub</h3>
+        <span class="status-tag status-wip">In Active Development</span>
+      </div>
+      <p style="color: #48484a; font-size: 10px;">
+        Community initiative registry linking live Google Sheets and GitHub repositories. Supports RFC 4180 CSV parsing, dynamic real-time sheet sync, and hyperlinked project IDs.
+      </p>
+      <ul>
+        <li><strong>Status:</strong> Core UI, dynamic CSV parsing, and templates implemented; live multi-sheet webhook ingestion currently in progress.</li>
+        <li><strong>Project Sheets:</strong> <code>PRJ-001</code> and <code>PRJ-002</code> click-through links to CSV sheets in <code>project_sheets/</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 3: DEVELOPER RUNBOOK -->
+  <h2>3. Developer Runbook (Clone to Production)</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Step 1: Clone & Install</h3>
+      <pre><code>git clone https://github.com/sellamiam/ctsj.git
+cd ctsj
+cd frontend && npm install
+cd ../backend && npm install</code></pre>
+
+      <h3>Step 2: Environment Configuration (.env)</h3>
+      <pre><code>VITE_FIREBASE_API_KEY=AIzaSy...
+VITE_FIREBASE_AUTH_DOMAIN=ctsj-platform.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=ctsj-platform
+VITE_FIREBASE_STORAGE_BUCKET=ctsj-platform.firebasestorage.app
+VITE_FIREBASE_MESSAGING_SENDER_ID=925967409437
+VITE_FIREBASE_APP_ID=1:925967409437:web:7927b...
+VITE_ADMIN_OWNER_EMAIL=sellamiam@gmail.com</code></pre>
+    </div>
+
+    <div>
+      <h3>Step 3: Run & Build</h3>
+      <pre><code># Start Vite local development server
+npm --prefix frontend run dev
+
+# Compile production bundle
+npm --prefix frontend run build</code></pre>
+
+      <h3>Step 4: Deploy Hosting & Security Rules</h3>
+      <pre><code># Deploy frontend & Firestore rules
+npx firebase-tools deploy --only hosting,firestore:rules</code></pre>
+      <div class="callout">
+        <strong>Anti-Caching Header Rule:</strong> All route rewrites in <code>firebase.json</code> specify <code>no-cache, no-store, must-revalidate</code> to guarantee users receive instant updates on both desktop and mobile browsers.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: FIREBASE AUTH & GOOGLE SIGN-IN -->
+  <h2>4. How to Enable Authentication in Firebase (Owner Only)</h2>
+  <div class="card">
+    <p>
+      The Organizer Consoles (<code>/admin/volunteers</code> and <code>/admin/projects</code>) require Google authentication verifying the account is <strong><code>sellamiam@gmail.com</code></strong>.
+      To activate Google Sign-In in Firebase Console:
+    </p>
+    <ol>
+      <li>Go to: <strong><a href="https://console.firebase.google.com/project/ctsj-platform/authentication/providers">Firebase Console &gt; Authentication &gt; Sign-in method</a></strong>.</li>
+      <li>Click <strong>Get Started</strong> (if authentication is not yet enabled for the project).</li>
+      <li>Under <strong>Sign-in providers</strong>, click <strong>Google</strong>.</li>
+      <li>Switch the toggle to <strong>Enable</strong>.</li>
+      <li>Under <strong>Project support email</strong>, select <strong><code>sellamiam@gmail.com</code></strong> and click <strong>Save</strong>.</li>
+      <li>Under <strong>Settings &gt; Authorized domains</strong>, confirm that <code>localhost</code> and <code>ctsj-platform.web.app</code> are present.</li>
+    </ol>
+  </div>
+
+  <!-- SECTION 5: AUTH0 & ACCESS DELEGATION -->
+  <h2>5. Auth0 Integration & Access Sharing</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Auth0 SPA Configuration (Optional)</h3>
+      <p style="font-size: 10px; color: #48484a;">To protect the console behind an Auth0 enterprise tenant:</p>
+      <ol style="font-size: 9.5px;">
+        <li>Create an Auth0 Application: <strong>Single Page Web Application</strong>.</li>
+        <li>Set <strong>Allowed Callback URLs</strong> to <code>https://ctsj-platform.web.app/admin/volunteers</code>.</li>
+        <li>Set <strong>Allowed Web Origins</strong> to <code>https://ctsj-platform.web.app</code>.</li>
+        <li>Add <code>VITE_AUTH0_DOMAIN</code> and <code>VITE_AUTH0_CLIENT_ID</code> to <code>frontend/.env</code>.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>Sharing Project Files & Console Access</h3>
+      <p style="font-size: 10px; color: #48484a;">Managing permissions safely while maintaining ownership:</p>
+      <ul style="font-size: 9.5px;">
+        <li><strong>Google Drive Ownership:</strong> All project files reside in <code>CTSJ - Community Project Sheets</code> owned by <code>sellamiam@gmail.com</code>. Share individual sheets with project leads as "Editor" without transferring folder ownership.</li>
+        <li><strong>Firebase IAM:</strong> Add collaborators in GCP IAM with "Viewer" role to view console metrics without granting production write permissions.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>Civic Tech Saint John &bull; Platform Architecture & Operations Runbook</span>
+    <span>Document Ref: CTSJ-OP-2026-v1</span>
+    <span>Generated: November 29, 2026</span>
+  </div>
+
+</body>
+</html>
