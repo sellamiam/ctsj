@@ -121,12 +121,18 @@ export default function VolunteerDatabase() {
     setSelectedIds(new Set());
   };
 
-  // CSV Export logic (supports selected rows or all filtered rows)
-  const exportCASLList = () => {
-    const targetVolunteers =
-      selectedIds.size > 0
-        ? volunteers.filter((v) => selectedIds.has(v.id || v.email))
-        : filteredVolunteers;
+  // CSV Export logic (supports custom list, selected rows, or all filtered rows)
+  const exportCASLList = (customList = null) => {
+    let targetVolunteers;
+    if (Array.isArray(customList) && customList.length > 0) {
+      targetVolunteers = customList;
+    } else if (selectedIds.size > 0) {
+      targetVolunteers = volunteers.filter((v) =>
+        selectedIds.has(v.id || v.email)
+      );
+    } else {
+      targetVolunteers = filteredVolunteers;
+    }
 
     if (targetVolunteers.length === 0) {
       alert("No volunteers available to export.");
@@ -198,8 +204,18 @@ export default function VolunteerDatabase() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {selectedIds.size > 0 && (
+            <button
+              type="button"
+              onClick={deselectAll}
+              className="px-3 py-2 bg-white border border-[#E5E5EA] text-[#86868B] hover:text-[#1D1D1F] text-xs font-medium rounded-xl transition"
+            >
+              Clear ({selectedIds.size})
+            </button>
+          )}
           <button
-            onClick={exportCASLList}
+            type="button"
+            onClick={() => exportCASLList()}
             className="px-4 py-2.5 bg-[#0071E3] text-white text-xs font-semibold rounded-xl hover:bg-[#0077ED] active:scale-95 transition shadow-sm flex items-center gap-1.5"
           >
             <span>✉️</span>
@@ -318,23 +334,31 @@ export default function VolunteerDatabase() {
             <table className="w-full text-left text-xs">
               <thead className="bg-[#FBFBFD] border-b border-[#E5E5EA] text-[#86868B] uppercase font-semibold text-[11px] tracking-wider">
                 <tr>
-                  <th className="py-3 px-4">
-                    <label className="inline-flex items-center gap-2.5 cursor-pointer text-[#1D1D1F] normal-case font-bold hover:text-[#0071E3] transition">
-                      <input
-                        ref={headerCheckboxRef}
-                        type="checkbox"
-                        checked={allFilteredSelected}
-                        onChange={toggleSelectAllFiltered}
-                        className="w-4 h-4 rounded text-[#0071E3] focus:ring-[#0071E3] border-[#E5E5EA] cursor-pointer"
-                      />
-                      <span>Select All</span>
-                    </label>
+                  <th className="py-3 px-4 min-w-[220px]">
+                    <div className="flex items-center gap-3">
+                      <label className="inline-flex items-center gap-2 cursor-pointer bg-white px-2.5 py-1 rounded-lg border border-[#C7C7CC] hover:border-[#0071E3] shadow-xs transition">
+                        <input
+                          ref={headerCheckboxRef}
+                          type="checkbox"
+                          checked={allFilteredSelected}
+                          onChange={toggleSelectAllFiltered}
+                          className="w-4 h-4 rounded text-[#0071E3] focus:ring-[#0071E3] border-[#86868B] cursor-pointer"
+                        />
+                        <span className="text-xs font-semibold text-[#1D1D1F] normal-case">
+                          Select All
+                        </span>
+                      </label>
+                      <span className="text-[#86868B] uppercase font-semibold text-[11px] tracking-wider">
+                        Volunteer
+                      </span>
+                    </div>
                   </th>
-                  <th className="py-3 px-4">Role</th>
-                  <th className="py-3 px-4">City</th>
-                  <th className="py-3 px-4">Skills (Tags)</th>
-                  <th className="py-3 px-4">Availability</th>
-                  <th className="py-3 px-4">CASL Status</th>
+                  <th className="py-3 px-4 min-w-[100px]">Role</th>
+                  <th className="py-3 px-4 min-w-[120px]">City</th>
+                  <th className="py-3 px-4 min-w-[220px]">Skills (Tags)</th>
+                  <th className="py-3 px-4 min-w-[150px]">Availability</th>
+                  <th className="py-3 px-4 min-w-[120px]">CASL Status</th>
+                  <th className="py-3 px-4 min-w-[100px] text-right">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F2F2F7]">
@@ -344,25 +368,25 @@ export default function VolunteerDatabase() {
                   return (
                     <tr
                       key={rowId}
-                      onClick={() => toggleSelectOne(rowId)}
-                      className={`cursor-pointer transition ${
+                      className={`transition ${
                         isSelected
                           ? "bg-[#F5F9FF] border-l-4 border-l-[#0071E3]"
                           : "hover:bg-[#F9F9FB]"
                       }`}
                     >
-                      <td
-                        className="py-3.5 px-4"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <label className="flex items-start gap-3 cursor-pointer">
+                      <td className="py-3.5 px-4">
+                        <div className="flex items-start gap-3">
                           <input
                             type="checkbox"
                             checked={isSelected}
                             onChange={() => toggleSelectOne(rowId)}
-                            className="mt-0.5 w-4 h-4 rounded text-[#0071E3] focus:ring-[#0071E3] border-[#E5E5EA] cursor-pointer shrink-0"
+                            className="mt-1 w-5 h-5 rounded border-2 border-[#86868B] text-[#0071E3] focus:ring-[#0071E3] cursor-pointer shrink-0 transition"
+                            aria-label={`Select ${v.firstName || "volunteer"}`}
                           />
-                          <div>
+                          <div
+                            onClick={() => toggleSelectOne(rowId)}
+                            className="cursor-pointer"
+                          >
                             <div className="font-semibold text-sm text-[#1D1D1F] hover:text-[#0071E3] transition">
                               {v.firstName || "Contributor"} {v.lastName || ""}
                             </div>
@@ -375,7 +399,7 @@ export default function VolunteerDatabase() {
                               </div>
                             )}
                           </div>
-                        </label>
+                        </div>
                       </td>
                       <td className="py-3.5 px-4 text-[#1D1D1F]">
                         <span className="inline-block px-2.5 py-1 bg-[#F2F2F7] text-[#1D1D1F] rounded-lg text-xs font-semibold">
@@ -426,6 +450,16 @@ export default function VolunteerDatabase() {
                             Pending
                           </span>
                         )}
+                      </td>
+                      <td className="py-3.5 px-4 text-right">
+                        <button
+                          type="button"
+                          onClick={() => exportCASLList([v])}
+                          className="px-2.5 py-1 bg-white border border-[#E5E5EA] text-[#0071E3] hover:border-[#0071E3] hover:bg-[#F2F7FF] rounded-lg text-xs font-medium transition"
+                          title="Export just this volunteer as CSV"
+                        >
+                          Export CSV
+                        </button>
                       </td>
                     </tr>
                   );
