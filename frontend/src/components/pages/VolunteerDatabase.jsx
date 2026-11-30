@@ -310,17 +310,18 @@ export default function VolunteerDatabase() {
             <table className="w-full text-left text-xs">
               <thead className="bg-[#FBFBFD] border-b border-[#E5E5EA] text-[#86868B] uppercase font-semibold text-[11px] tracking-wider">
                 <tr>
-                  <th className="py-3 px-4 w-10 text-center">
-                    <input
-                      ref={headerCheckboxRef}
-                      type="checkbox"
-                      checked={allFilteredSelected}
-                      onChange={toggleSelectAllFiltered}
-                      title="Select all filtered rows"
-                      className="w-4 h-4 rounded text-[#0071E3] focus:ring-[#0071E3] border-[#E5E5EA] cursor-pointer"
-                    />
+                  <th className="py-3 px-4">
+                    <label className="inline-flex items-center gap-2.5 cursor-pointer text-[#1D1D1F] normal-case font-bold hover:text-[#0071E3] transition">
+                      <input
+                        ref={headerCheckboxRef}
+                        type="checkbox"
+                        checked={allFilteredSelected}
+                        onChange={toggleSelectAllFiltered}
+                        className="w-4 h-4 rounded text-[#0071E3] focus:ring-[#0071E3] border-[#E5E5EA] cursor-pointer"
+                      />
+                      <span>Select All</span>
+                    </label>
                   </th>
-                  <th className="py-3 px-4">Volunteer</th>
                   <th className="py-3 px-4">City / Role</th>
                   <th className="py-3 px-4">Skills (Tags)</th>
                   <th className="py-3 px-4">Availability</th>
@@ -342,28 +343,30 @@ export default function VolunteerDatabase() {
                       }`}
                     >
                       <td
-                        className="py-3.5 px-4 w-10 text-center"
+                        className="py-3.5 px-4"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <input
-                          type="checkbox"
-                          checked={isSelected}
-                          onChange={() => toggleSelectOne(rowId)}
-                          className="w-4 h-4 rounded text-[#0071E3] focus:ring-[#0071E3] border-[#E5E5EA] cursor-pointer"
-                        />
-                      </td>
-                      <td className="py-3.5 px-4">
-                        <div className="font-semibold text-sm text-[#1D1D1F]">
-                          {v.firstName || "Contributor"} {v.lastName || ""}
-                        </div>
-                        <div className="text-xs text-[#86868B] font-mono">
-                          {v.email}
-                        </div>
-                        {v.tel && (
-                          <div className="text-[11px] text-[#86868B] font-mono mt-0.5">
-                            📞 {v.tel}
+                        <label className="flex items-start gap-3 cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={isSelected}
+                            onChange={() => toggleSelectOne(rowId)}
+                            className="mt-0.5 w-4 h-4 rounded text-[#0071E3] focus:ring-[#0071E3] border-[#E5E5EA] cursor-pointer shrink-0"
+                          />
+                          <div>
+                            <div className="font-semibold text-sm text-[#1D1D1F] hover:text-[#0071E3] transition">
+                              {v.firstName || "Contributor"} {v.lastName || ""}
+                            </div>
+                            <div className="text-xs text-[#86868B] font-mono">
+                              {v.email}
+                            </div>
+                            {v.tel && (
+                              <div className="text-[11px] text-[#86868B] font-mono mt-0.5">
+                                📞 {v.tel}
+                              </div>
+                            )}
                           </div>
-                        )}
+                        </label>
                       </td>
                       <td className="py-3.5 px-4 text-[#1D1D1F]">
                         <div className="font-medium">
