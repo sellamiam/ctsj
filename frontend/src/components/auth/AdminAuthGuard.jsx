@@ -10,19 +10,12 @@ const OWNER_EMAIL = (
   import.meta.env.VITE_ADMIN_OWNER_EMAIL || "sellamiam@gmail.com"
 ).toLowerCase().trim();
 
-// Secure owner access key (can be customized via VITE_ADMIN_PASSKEY)
-const OWNER_PASSKEY = import.meta.env.VITE_ADMIN_PASSKEY || "ctsj-admin-2026";
-
 export default function AdminAuthGuard({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState("");
   const [isSigningIn, setIsSigningIn] = useState(false);
-  const [showPasskey, setShowPasskey] = useState(false);
-  const [passkeyInput, setPasskeyInput] = useState("");
-  const [isPasskeyAuth, setIsPasskeyAuth] = useState(
-    sessionStorage.getItem("ctsj_owner_session") === "true"
-  );
+  const [needsConsoleSetup, setNeedsConsoleSetup] = useState(false);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -35,21 +28,27 @@ export default function AdminAuthGuard({ children }) {
   const handleGoogleSignIn = async () => {
     setIsSigningIn(true);
     setAuthError("");
+    setNeedsConsoleSetup(false);
     try {
       const result = await signInWithPopup(auth, googleProvider);
       const email = (result.user?.email || "").toLowerCase().trim();
       if (email !== OWNER_EMAIL) {
         setAuthError(
-          `Signed in as ${email}. Access restricted: Only the Firebase & Google Drive owner (${OWNER_EMAIL}) can access this console.`
+          `Signed in as ${email}. Access restricted: Only the Firebase project owner (${OWNER_EMAIL}) can access this console.`
         );
       }
     } catch (err) {
-      console.error("Sign-in error:", err);
-      if (err.code === "auth/popup-closed-by-user") {
+      console.error("Firebase Auth error:", err);
+      if (err.code === "auth/configuration-not-found") {
+        setNeedsConsoleSetup(true);
+        setAuthError(
+          "Google Sign-In has not yet been enabled in your Firebase Console for ctsj-platform. Please click 'Get Started' and enable Google provider in Firebase Console."
+        );
+      } else if (err.code === "auth/popup-closed-by-user") {
         setAuthError("Sign-in cancelled. Please complete the Google sign-in prompt.");
       } else if (err.code === "auth/unauthorized-domain") {
         setAuthError(
-          "Firebase Auth domain not authorized. Ensure your domain is listed in Firebase Console > Authentication > Settings > Authorized domains."
+          "Firebase Auth domain not authorized. Ensure ctsj-platform.web.app is listed under Firebase Console > Authentication > Settings > Authorized domains."
         );
       } else {
         setAuthError(err.message || "Authentication failed. Please try again.");
@@ -59,21 +58,8 @@ export default function AdminAuthGuard({ children }) {
     }
   };
 
-  const handlePasskeySubmit = (e) => {
-    e.preventDefault();
-    if (passkeyInput.trim() === OWNER_PASSKEY) {
-      sessionStorage.setItem("ctsj_owner_session", "true");
-      setIsPasskeyAuth(true);
-      setAuthError("");
-    } else {
-      setAuthError("Incorrect Owner Passkey. Please verify and try again.");
-    }
-  };
-
   const handleSignOut = async () => {
     try {
-      sessionStorage.removeItem("ctsj_owner_session");
-      setIsPasskeyAuth(false);
       await signOut(auth);
       setUser(null);
       setAuthError("");
@@ -87,17 +73,16 @@ export default function AdminAuthGuard({ children }) {
       <div className="min-h-[60vh] flex flex-col items-center justify-center p-6 space-y-4">
         <div className="w-8 h-8 border-3 border-[#0071E3] border-t-transparent rounded-full animate-spin"></div>
         <p className="text-xs text-[#86868B] font-medium">
-          Verifying database owner credentials...
+          Verifying Google account authorization...
         </p>
       </div>
     );
   }
 
-  // 1. Not Authenticated (neither Google Owner nor verified Passkey): Show Secure Lock Screen
+  // 1. Not Authenticated: Show Secure Google Sign-In Lock Screen
   const isGoogleOwner = user && (user.email || "").toLowerCase().trim() === OWNER_EMAIL;
-  const isAuthorized = isGoogleOwner || isPasskeyAuth;
 
-  if (!isAuthorized) {
+  if (!user || !isGoogleOwner) {
     // If signed into Google with wrong email
     if (user && !isGoogleOwner) {
       const userEmail = (user.email || "").toLowerCase().trim();
@@ -117,7 +102,7 @@ export default function AdminAuthGuard({ children }) {
                 This account is not authorized to view the CTSJ Volunteer Database or Projects Hub.
               </p>
               <p className="text-xs text-rose-600 font-medium">
-                Only the Firebase project and Google Drive owner ({OWNER_EMAIL}) has access permissions.
+                Only the Firebase project and Google account owner ({OWNER_EMAIL}) has access permissions.
               </p>
             </div>
 
@@ -127,7 +112,7 @@ export default function AdminAuthGuard({ children }) {
                 onClick={handleSignOut}
                 className="w-full py-2.5 px-4 bg-[#F2F2F7] hover:bg-[#E5E5EA] text-[#1D1D1F] text-xs font-semibold rounded-xl transition cursor-pointer"
               >
-                Sign Out & Switch Account
+                Sign Out & Switch to {OWNER_EMAIL}
               </button>
               <a
                 href="/"
@@ -141,7 +126,7 @@ export default function AdminAuthGuard({ children }) {
       );
     }
 
-    // Default Lock Screen
+    // Default Lock Screen: Pure Google Sign-In
     return (
       <div className="min-h-[75vh] flex items-center justify-center p-4">
         <div className="max-w-md w-full bg-white border border-[#E5E5EA] rounded-3xl p-8 shadow-xl text-center space-y-6 animate-fadeIn">
@@ -154,25 +139,41 @@ export default function AdminAuthGuard({ children }) {
               Restricted Organizer Console
             </h1>
             <p className="text-xs text-[#86868B] leading-relaxed">
-              This portal contains confidential volunteer talent records, CASL compliance data, and internal project sheets.
-              Access is strictly restricted to the <strong>Firebase & Google Drive Owner</strong> (<code>{OWNER_EMAIL}</code>).
+              This console contains confidential volunteer talent records, CASL compliance data, and internal project sheets.
+              Access is strictly restricted to the <strong>Firebase Account Owner</strong> (<code>{OWNER_EMAIL}</code>).
             </p>
           </div>
 
           {authError && (
-            <div className="bg-rose-50 border border-rose-200 text-rose-700 text-xs p-3 rounded-xl text-left leading-relaxed">
-              {authError}
+            <div className="bg-rose-50 border border-rose-200 text-rose-700 text-xs p-3.5 rounded-xl text-left leading-relaxed space-y-2">
+              <div>{authError}</div>
+              {needsConsoleSetup && (
+                <div className="pt-1 border-t border-rose-200/60">
+                  <a
+                    href="https://console.firebase.google.com/project/ctsj-platform/authentication/providers"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-bold text-rose-800 underline hover:text-rose-950"
+                  >
+                    <span>Click here to enable Google Sign-In in Firebase Console</span>
+                    <span>↗</span>
+                  </a>
+                  <p className="text-[11px] text-rose-600 mt-1">
+                    (Click "Get Started", select "Google", toggle "Enable", choose {OWNER_EMAIL}, and click "Save")
+                  </p>
+                </div>
+              )}
             </div>
           )}
 
-          <div className="pt-2 space-y-3">
+          <div className="pt-2 space-y-4">
             <button
               type="button"
               onClick={handleGoogleSignIn}
               disabled={isSigningIn}
-              className="w-full py-3 px-4 bg-[#1D1D1F] hover:bg-[#2C2C2E] active:scale-98 text-white text-xs font-semibold rounded-xl transition shadow-sm flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60"
+              className="w-full py-3.5 px-4 bg-[#1D1D1F] hover:bg-[#2C2C2E] active:scale-98 text-white text-xs font-semibold rounded-xl transition shadow-sm flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60"
             >
-              <svg className="w-4 h-4" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                 <path
                   fill="#4285F4"
                   d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -190,40 +191,8 @@ export default function AdminAuthGuard({ children }) {
                   d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
                 />
               </svg>
-              <span>{isSigningIn ? "Signing in..." : "Sign in with Google (Firebase Owner)"}</span>
+              <span>{isSigningIn ? "Signing in..." : `Sign in as ${OWNER_EMAIL}`}</span>
             </button>
-
-            {!showPasskey ? (
-              <button
-                type="button"
-                onClick={() => setShowPasskey(true)}
-                className="text-[11px] text-[#86868B] hover:text-[#1D1D1F] underline transition"
-              >
-                Or unlock with Owner Passkey
-              </button>
-            ) : (
-              <form onSubmit={handlePasskeySubmit} className="pt-2 space-y-2 text-left">
-                <label className="block text-[11px] font-semibold text-[#1D1D1F]">
-                  Owner Passkey:
-                </label>
-                <div className="flex gap-2">
-                  <input
-                    type="password"
-                    value={passkeyInput}
-                    onChange={(e) => setPasskeyInput(e.target.value)}
-                    placeholder="Enter owner passkey..."
-                    className="flex-1 px-3 py-2 text-xs border border-[#E5E5EA] rounded-xl focus:outline-none focus:border-[#0071E3] font-mono"
-                    autoFocus
-                  />
-                  <button
-                    type="submit"
-                    className="px-4 py-2 bg-[#0071E3] text-white text-xs font-semibold rounded-xl hover:bg-[#0077ED] transition"
-                  >
-                    Unlock
-                  </button>
-                </div>
-              </form>
-            )}
 
             <div>
               <a
@@ -239,7 +208,7 @@ export default function AdminAuthGuard({ children }) {
     );
   }
 
-  // 2. Authenticated as Verified Owner: Render Protected Console
+  // 2. Authenticated as Verified Google Owner: Render Protected Console
   return (
     <div>
       {/* Top Owner Session Banner */}
@@ -247,10 +216,10 @@ export default function AdminAuthGuard({ children }) {
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
           <span>
-            Owner Session: <strong className="font-mono text-emerald-300">{OWNER_EMAIL}</strong>
+            Google Owner Session: <strong className="font-mono text-emerald-300">{OWNER_EMAIL}</strong>
           </span>
           <span className="text-white/40">&bull;</span>
-          <span className="text-white/60">Firebase & Google Drive Authorized</span>
+          <span className="text-white/60">Firebase Authorized</span>
         </div>
         <button
           type="button"
